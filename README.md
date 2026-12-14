@@ -1,5 +1,7 @@
 # pestpatrol-v2
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25201166.svg)](https://doi.org/10.5281/zenodo.25201166)
+
 `pestpatrol-v2` detects and counts *Scaphoideus titanus* (ST) and *Orientus ishidae* (OI), the leafhopper vectors of Flavescence dorée, on photos and scans of yellow sticky traps. It is the PEST PATROL v2 model: a YOLO26s detector run on overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024).
 
 **In grouped 10-fold cross-validation, PEST PATROL v2 reaches mAP50-95 0.684 (mAP50 0.959), +0.064 (approximate 95% CI +0.036 to +0.091) over the 2024 recipe re-run on the same folds. On 230 held-out trap scans it reaches mAP50 0.856, against 0.595 for the earlier model of the local PEST PATROL tools.**
@@ -104,6 +106,8 @@ uv run pytest -q    # tests/test_distill.py needs the train extra
 The code was written primarily by Claude (Anthropic), which also drafted the preprint; Codex (OpenAI) reviewed the preprint and the release. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A detailed description of the project and methods will be available in the associated preprint:
 
 Sonego, P. Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps with PEST PATROL v2 (2026). Preprint forthcoming on *bioRxiv*.
+
+The software and weights are archived on Zenodo: doi:[10.5281/zenodo.25201166](https://doi.org/10.5281/zenodo.25201166) (all versions); version 2.0.0 is doi:[10.5281/zenodo.25201167](https://doi.org/10.5281/zenodo.25201167).
 
 Funded by Fondazione VRT (12th call, 2024), project PEST PATROL.
 
