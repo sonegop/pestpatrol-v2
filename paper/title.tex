@@ -1,8 +1,13 @@
-$-- Title block with affiliation, ORCID and contact (the default Quarto partial prints names only)
+$-- Title block: name, affiliation, correspondence, ORCID (Quarto's default partial prints names only).
+$-- The DOCX gets the same lines from author-block.lua.
 $if(title)$
 \title{$title$}
 $endif$
-\author{$for(by-author)$$it.name.literal$\\[4pt]
-{\small $for(it.affiliations)$$it.department$, $it.name$, $it.city$, $it.country$$endfor$}\\[2pt]
-{\small ORCID \href{https://orcid.org/$it.orcid$}{$it.orcid$}\quad\href{mailto:$it.email$}{$it.email$}}$sep$ \and $endfor$}
+\author{$for(by-author)$$it.name.literal$\\[6pt]
+$for(it.affiliations)$
+{\small $it.department$}\\
+{\small $it.name$, $it.city$$if(it.region)$, $it.region$$endif$, $it.country$}\\[6pt]
+$endfor$
+{\small Correspondence: \href{mailto:$it.email$}{$it.email$}}\\
+$if(it.orcid)${\small ORCID: \orcidlink{$it.orcid$}\,\href{https://orcid.org/$it.orcid$}{https://orcid.org/$it.orcid$}}$endif$$sep$ \and $endfor$}
 \date{$date$}

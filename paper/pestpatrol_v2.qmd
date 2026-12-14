@@ -8,6 +8,7 @@ author:
       - name: Fondazione Edmund Mach
         department: "Digital Agriculture Unit, Research and Innovation Centre"
         city: San Michele all'Adige
+        region: TN
         country: Italy
 date: last-modified
 date-format: "D MMMM YYYY"
@@ -26,9 +27,12 @@ format:
     default-image-extension: pdf
     keep-tex: false
     template-partials: [title.tex]
+    include-in-header:
+      text: \usepackage{orcidlink}
     fig-pos: "!t"
   docx:
     number-sections: false
+    filters: [author-block.lua]
     default-image-extension: png
 ---
 
@@ -92,7 +96,7 @@ The three-fold comparison suggests that retaining more image detail through tili
 
 The hold-out numbers are the better guide for new scans. For the two retrained models they are lower than in cross-validation: the training set is smaller ({{< var n_holdout_train >}} images), and the March 2024 scans may differ from the 2023 images. The weakest points are OI (hold-out F1 {{< var ho_new_f1_oi >}}) and false ST detections on empty traps ({{< var ho_new_fp_st >}} per trap).
 
-The limits are those of the dataset. All traps are of one brand, from one region and one season (Trentino, 2023), and the hold-out contains scans only. Accuracy on other traps, cameras or regions is untested, and so is agreement with entomologists' counts on new field traps. The previous PEST PATROL model was not the best configuration of the 2024 paper, so its comparison measures the update for users, not progress over the 2024 benchmark: that comparison is the paired one in @tbl-paired.
+The limits are those of the dataset. All traps are of one brand, from one region and one season (Trentino, 2023), and the hold-out contains scans only. Accuracy on other traps, cameras or regions is untested, and so is agreement with entomologists' counts on new field traps. Progress over the 2024 benchmark is measured by the paired comparison in @tbl-paired.
 
 # Methods
 
@@ -136,7 +140,7 @@ This work was funded by Fondazione VRT (12th call, 2024) through the project PES
 
 # Acknowledgements {.unnumbered}
 
-We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset, and Pietro Franceschi, PI of PEST PATROL.
+We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset.
 
 # Competing interests {.unnumbered}
 
