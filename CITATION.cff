@@ -4,6 +4,7 @@ title: "pestpatrol-v2: tiled YOLO26 detection of Flavescence dorée vectors on y
 type: software
 version: 2.0.0
 date-released: "2026-12-14"
+abstract: "PEST PATROL v2 detects and counts Scaphoideus titanus and Orientus ishidae, the leafhopper vectors of Flavescence dorée, on yellow sticky trap images. It is a YOLO26s detector applied to overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024). The release contains the weights (PyTorch and ONNX), a standalone ONNX inference module, the stored evaluation results, the preprint sources and a one-page browser app."
 license: AGPL-3.0-only
 repository-code: "https://github.com/sonegop/pestpatrol-v2"
 authors:
