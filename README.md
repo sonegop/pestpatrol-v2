@@ -98,6 +98,10 @@ Funded by Fondazione VRT (12th call, 2024), project PEST PATROL.
 - Dataset: [doi:10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757) (CC BY 4.0).
 - Jocher, G. et al. Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models (2026). [arXiv:2606.03748](https://arxiv.org/abs/2606.03748)
 
+## Acknowledgements
+
+We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset.
+
 ## License
 
 This project, including the model weights, is licensed under the GNU Affero General Public License v3.0, the licence of Ultralytics YOLO used to train the model.

@@ -28,5 +28,9 @@ Cross-validation mAP is mean ± SD over folds. F1, count error and false detecti
 - Weakest points on the hold-out: OI (F1 0.800) and false ST detections on empty traps (0.33 per trap).
 - Each configuration was trained once per fold, so variation across training seeds is not quantified.
 
+## Acknowledgements
+
+We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset.
+
 ## Citation
 See [README.md](README.md#authorship) and [CITATION.cff](CITATION.cff).
