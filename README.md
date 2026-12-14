@@ -2,7 +2,9 @@
 
 `pestpatrol-v2` detects and counts *Scaphoideus titanus* (ST) and *Orientus ishidae* (OI), the leafhopper vectors of Flavescence dorée, on photos and scans of yellow sticky traps. It is the PEST PATROL v2 model: a YOLO26s detector run on overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024).
 
-**In grouped 10-fold cross-validation, PEST PATROL v2 reaches mAP50-95 0.684 (mAP50 0.959), +0.064 (95% CI +0.036 to +0.091) over the 2024 recipe re-run on the same folds. On 230 held-out trap scans it reaches mAP50 0.856, against 0.595 for the previous PEST PATROL model.**
+**In grouped 10-fold cross-validation, PEST PATROL v2 reaches mAP50-95 0.684 (mAP50 0.959), +0.064 (approximate 95% CI +0.036 to +0.091) over the 2024 recipe re-run on the same folds. On 230 held-out trap scans it reaches mAP50 0.856, against 0.595 for the earlier model of the local PEST PATROL tools.**
+
+These numbers come from models trained without the test images. The released weights were trained on all 615 images, so they have no independent test set.
 
 ![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
 
@@ -39,7 +41,7 @@ The ONNX file carries the tile layout and the operating thresholds (ST 0.60, OI 
 
 ## Browser app
 
-A one-page app to try the model on your own photos: upload a trap image, click **Detect**, and see the boxes with class and confidence score, the counts per species and a table of detections. Inference runs locally on the CPU with the ONNX model in `weights/`.
+A one-page app to try the model on your own photos: upload a trap image, click **Detect**, and see the boxes with class and confidence score, the counts per species and a table of detections. Inference runs locally on the CPU with the ONNX model in `weights/`; images up to 50 megapixels (JPEG, PNG, TIFF, BMP, WEBP).
 
 ```bash
 uv sync --extra app
@@ -62,6 +64,7 @@ Details, metrics and limits are in [MODEL_CARD.md](MODEL_CARD.md).
 `results/` holds the stored predictions of every evaluated model (49 runs), the summaries and the run manifests (cluster paths redacted). With the dataset from Zenodo ([10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757)) every number, table and figure of the preprint is regenerated without retraining:
 
 ```bash
+uv sync --extra analysis
 DATA=/path/to/InsectDetection/data   # images/ and labels/
 uv run python scripts/paper_sensitivity.py --runs results/runs --data $DATA --folds configs/folds.csv \
     --summary results/summary/summary.json --out results/summary/sensitivity.json
@@ -74,6 +77,8 @@ uv run python scripts/paper_figure.py --data $DATA --image 20240318_143822_0080.
     --sensitivity results/summary/sensitivity.json --out paper/figures/fig1.pdf
 quarto render paper/pestpatrol_v2.qmd
 ```
+
+`paper_figure.py` writes both `fig1.pdf` (used by the PDF) and `fig1.png` (used by the DOCX).
 
 ## Training
 
@@ -96,9 +101,9 @@ uv run pytest -q    # tests/test_distill.py needs the train extra
 
 ## Authorship
 
-The code was written primarily by Claude (Anthropic); Codex (OpenAI) reviewed the preprint. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A detailed description of the project and methods is available in the associated preprint:
+The code was written primarily by Claude (Anthropic), which also drafted the preprint; Codex (OpenAI) reviewed the preprint and the release. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A detailed description of the project and methods will be available in the associated preprint:
 
-Sonego, P. Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps with PEST PATROL v2 (2026). *bioRxiv*. doi: [to be assigned]
+Sonego, P. Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps with PEST PATROL v2 (2026). Preprint forthcoming on *bioRxiv*.
 
 Funded by Fondazione VRT (12th call, 2024), project PEST PATROL.
 
@@ -110,7 +115,7 @@ Funded by Fondazione VRT (12th call, 2024), project PEST PATROL.
 
 ## Acknowledgements
 
-We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset.
+We thank our co-authors on Checola et al. (2024), in particular Giorgio Checola, who built and annotated the dataset.
 
 ## License
 

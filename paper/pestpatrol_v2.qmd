@@ -13,7 +13,7 @@ author:
 date: last-modified
 date-format: "D MMMM YYYY"
 abstract: |
-  Yellow sticky traps are the standard tool for monitoring *Scaphoideus titanus* (ST) and *Orientus ishidae* (OI), the leafhopper vectors of Flavescence dorée. We present PEST PATROL v2, a YOLO26s detector applied to overlapping tiles of high-resolution trap images, trained on the public dataset of Checola et al. (2024). In grouped 10-fold cross-validation it raised mAP50-95 by {{< var d_map_abs >}} over the 2024 recipe re-run on the same folds. On {{< var n_holdout >}} later trap scans held out from training it reached mAP50 {{< var ho_new_map50 >}}, against {{< var ho_ref_map50 >}} for the 2024 recipe and {{< var ho_old_map50 >}} for the previous PEST PATROL model. At thresholds chosen in cross-validation, the mean absolute count error per trap fell from {{< var ho_old_mae_st >}} to {{< var ho_new_mae_st >}} (ST) and from {{< var ho_old_mae_oi >}} to {{< var ho_new_mae_oi >}} (OI) relative to the previous model. The model runs as ONNX on a CPU.
+  Yellow sticky traps are the standard tool for monitoring *Scaphoideus titanus* (ST) and *Orientus ishidae* (OI), the leafhopper vectors of Flavescence dorée. We present PEST PATROL v2, a YOLO26s detector applied to overlapping tiles of high-resolution trap images, trained on the public dataset of Checola et al. (2024). In grouped 10-fold cross-validation it raised mAP50-95 by {{< var d_map_abs >}} over the 2024 recipe re-run on the same folds. On {{< var n_holdout >}} later trap scans held out from training it reached mAP50 {{< var ho_new_map50 >}}, against {{< var ho_ref_map50 >}} for the 2024 recipe and {{< var ho_old_map50 >}} for the earlier model of the local PEST PATROL tools. With v2 at thresholds chosen on cross-validation predictions that included these scans, and the earlier model at its default threshold of 0.25, the mean absolute count error per trap fell from {{< var ho_old_mae_st >}} to {{< var ho_new_mae_st >}} (ST) and from {{< var ho_old_mae_oi >}} to {{< var ho_new_mae_oi >}} (OI). The model runs as ONNX on a CPU.
 keywords: [Scaphoideus titanus, Orientus ishidae, Flavescence dorée, yellow sticky traps, object detection, YOLO26]
 bibliography: references.bib
 format:
@@ -40,7 +40,7 @@ format:
 
 Flavescence dorée (FD) is the most severe phytoplasma disease of grapevine in Europe and is under quarantine in the European Union. Its main vector is the leafhopper *Scaphoideus titanus* (ST); the mosaic leafhopper *Orientus ishidae* (OI) is a less efficient but widespread second vector [@checola2024 and references therein]. Vector populations are monitored with yellow sticky traps, which entomologists inspect under magnification: a slow job that needs trained staff [@checola2024].
 
-@checola2024 released a dataset of {{< var n_images >}} annotated trap images (field photos, laboratory photos, scans and smart-trap frames from Trentino, 2023) with {{< var n_st >}} ST and {{< var n_oi >}} OI boxes [@checola2024data], and benchmarked YOLOv8 on it: mAP50 0.92 ± 0.02 and mAP50-95 0.66 ± 0.02 in 10-fold cross-validation for YOLOv8s at 1280 px. The model then running in the PEST PATROL tools was an earlier experiment (YOLOv8m at 640 px).
+@checola2024 released a dataset of {{< var n_images >}} annotated trap images (field photos, laboratory photos, scans and smart-trap frames from Trentino, 2023) with {{< var n_st >}} ST and {{< var n_oi >}} OI boxes [@checola2024data], and benchmarked YOLOv8 on it: mAP50 0.92 ± 0.02 and mAP50-95 0.66 ± 0.02 in 10-fold cross-validation for YOLOv8s at 1280 px. The model then running in the local PEST PATROL tools, hereafter the previous model, was an earlier experiment (YOLOv8m at 640 px).
 
 The insects are small. At 1280 px the median scanned insect spans {{< var px_scan_1280 >}} px; cutting images resized to a {{< var long_side >}} px long side into {{< var tile >}} px tiles, as in sliced inference [@akyon2022sahi], brings it to {{< var px_scan_3072 >}} px. Here we evaluate PEST PATROL v2, a YOLO26s detector [@jocher2026yolo26] trained and run on such tiles, on the same public images. We compare it with the 2024 recipe re-run under a stricter protocol and with the previous model on a held-out scanning batch, and test whether a larger model or knowledge distillation adds accuracy.
 
@@ -64,7 +64,7 @@ On folds 1 to 3, tiles raised YOLO26s mAP50-95 by {{< var dc_tile_txt >}}, in {{
 
 : **Paired differences in cross-validation.** Mean over folds and approximate 95% interval with the Nadeau–Bengio correction. Rows 2 and 3 use folds 1 to 3. {#tbl-paired}
 
-At the operating thresholds, the out-of-fold F1 was {{< var oof_f1_st >}} for ST and {{< var oof_f1_oi >}} for OI, the mean absolute count error per trap {{< var oof_mae_st >}} (ST) and {{< var oof_mae_oi >}} (OI), and the false detections per empty trap {{< var oof_fp_st >}} and {{< var oof_fp_oi >}}. These values use thresholds tuned on the same predictions, so they are slightly optimistic.
+At the operating thresholds, the out-of-fold F1 was {{< var oof_f1_st >}} for ST and {{< var oof_f1_oi >}} for OI, the mean absolute count error per trap {{< var oof_mae_st >}} (ST) and {{< var oof_mae_oi >}} (OI), and the false detections per empty trap {{< var oof_fp_st >}} and {{< var oof_fp_oi >}}. These values use thresholds tuned on the same predictions, so they are optimistic.
 
 ## Larger and distilled models do not meet the selection criterion
 
@@ -72,13 +72,13 @@ A rule fixed before the results allowed an alternative to replace YOLO26s only i
 
 ## Later-scan hold-out
 
-Trained on the {{< var n_holdout_train >}} images from 2023 and tested on {{< var n_holdout >}} scans from March 2024, v2 achieved the highest mAP50 ({{< var ho_new_map50 >}}) and mAP50-95 ({{< var ho_new_map >}}), against {{< var ho_ref_map50 >}} and {{< var ho_ref_map >}} for the 2024 recipe and {{< var ho_old_map50 >}} and {{< var ho_old_map >}} for the previous PEST PATROL model (@tbl-holdout). The 2024 recipe produced fewer false OI detections on empty traps ({{< var ho_ref_fp_oi >}} against {{< var ho_new_fp_oi >}}). Against the previous model, the mean absolute count error per trap fell from {{< var ho_old_mae_st >}} to {{< var ho_new_mae_st >}} (ST) and from {{< var ho_old_mae_oi >}} to {{< var ho_new_mae_oi >}} (OI), and false ST detections on empty traps from {{< var ho_old_fp_st >}} to {{< var ho_new_fp_st >}} per trap. @fig-1 (panel a) shows the tiles and detections on one hold-out scan.
+Trained on the {{< var n_holdout_train >}} images from 2023 and tested on {{< var n_holdout >}} scans from March 2024, v2 achieved the highest mAP50 ({{< var ho_new_map50 >}}) and mAP50-95 ({{< var ho_new_map >}}), against {{< var ho_ref_map50 >}} and {{< var ho_ref_map >}} for the 2024 recipe and {{< var ho_old_map50 >}} and {{< var ho_old_map >}} for the previous model (@tbl-holdout). The 2024 recipe produced fewer false OI detections on empty traps ({{< var ho_ref_fp_oi >}} against {{< var ho_new_fp_oi >}}). Against the previous model, the mean absolute count error per trap fell from {{< var ho_old_mae_st >}} to {{< var ho_new_mae_st >}} (ST) and from {{< var ho_old_mae_oi >}} to {{< var ho_new_mae_oi >}} (OI), and false ST detections on empty traps from {{< var ho_old_fp_st >}} to {{< var ho_new_fp_st >}} per trap. @fig-1 (panel a) shows the tiles and detections on one hold-out scan.
 
 The hold-out thresholds come from cross-validation predictions that include the March 2024 scans. Restricting threshold selection to the out-of-fold predictions of the 2023 images (ST {{< var t23_thr_st >}}, OI {{< var t23_thr_oi >}}) changed v2's OI F1 from {{< var ho_new_f1_oi >}} to {{< var t23_f1_oi >}} and its OI count error from {{< var ho_new_mae_oi >}} to {{< var t23_mae_oi >}}; the other operating metrics were unchanged. This check is not fully blind either: the cross-validation models behind those predictions were trained partly on March 2024 scans.
 
 {{< include tables/holdout.md >}}
 
-: **Later-scan hold-out.** Tested on {{< var n_holdout >}} scans from March 2024. The retrained models were trained on the {{< var n_holdout_train >}} images from 2023 and use their cross-validation thresholds; the previous PEST PATROL model was trained in October 2023, outside this protocol, and uses its app threshold, 0.25. F1 and false detections match at IoU $\geq$ 0.5; count error is the mean absolute error per trap. {#tbl-holdout}
+: **Later-scan hold-out.** Tested on {{< var n_holdout >}} scans from March 2024. The retrained models were trained on the {{< var n_holdout_train >}} images from 2023 and use their cross-validation thresholds; the previous model (local PEST PATROL tools) was trained in October 2023, outside this protocol, and uses the local tools' default threshold, 0.25. F1 and false detections match at IoU $\geq$ 0.5; count error is the mean absolute error per trap. {#tbl-holdout}
 
 ::: {#fig-1 layout-ncol=1}
 ![](figures/fig1){width=100%}
@@ -96,7 +96,7 @@ The three-fold comparison suggests that retaining more image detail through tili
 
 The hold-out numbers are the better guide for new scans. For the two retrained models they are lower than in cross-validation: the training set is smaller ({{< var n_holdout_train >}} images), and the March 2024 scans may differ from the 2023 images. The weakest points are OI (hold-out F1 {{< var ho_new_f1_oi >}}) and false ST detections on empty traps ({{< var ho_new_fp_st >}} per trap).
 
-The limits are those of the dataset. All traps are of one brand, from one region and one season (Trentino, 2023), and the hold-out contains scans only. Accuracy on other traps, cameras or regions is untested, and so is agreement with entomologists' counts on new field traps. Progress over the 2024 benchmark is measured by the paired comparison in @tbl-paired.
+The limits are those of the dataset. All traps are of one brand, from one region and one season (Trentino, 2023), and the hold-out contains scans only. Accuracy on other traps, cameras or regions is untested, and so is agreement with entomologists' counts on new field traps.
 
 # Methods
 
@@ -104,15 +104,15 @@ The limits are those of the dataset. All traps are of one brand, from one region
 
 All {{< var n_images >}} images ({{< var n_empty >}} without insects) and their labels come from the public dataset [@checola2024data], in its 'bright' variant cropped to the trap. The experimental unit is the trap image. Some traps were photographed or scanned more than once, so repeats were searched with DINOv2 image embeddings [@oquab2023dinov2] and verified with SIFT keypoints and a RANSAC homography [@lowe2004sift; @fischler1981ransac]. Image pairs with at least 150 inliers (unrelated traps reach at most 120, from the printed logo and grid) were joined into {{< var n_dup_groups >}} groups covering {{< var n_dup_images >}} images; smart-trap frames, which show one fixed scene, were grouped by week. Groups never cross a split.
 
-Two evaluations were planned before training. **Grouped 10-fold cross-validation** used all {{< var n_images >}} images, stratified by image source (StratifiedGroupKFold, seed 42) [@pedregosa2011sklearn]; all models share the fold assignment, so differences are paired by fold. The **later-scan hold-out** trained on the {{< var n_holdout_train >}} images acquired in 2023 and tested on the {{< var n_holdout >}} scans made in March 2024 ({{< var holdout_st >}} ST, {{< var holdout_oi >}} OI, {{< var holdout_empty >}} empty traps). All traps come from the 2023 season, so this tests a later scanning batch, not a new season. It is also the only evaluation of the previous PEST PATROL model on images acquired after it was trained (October 2023); the repeat search found no group spanning 2023 images and March 2024 scans.
+Two evaluations were planned before training. **Grouped 10-fold cross-validation** used all {{< var n_images >}} images, stratified by image source (StratifiedGroupKFold, seed 42) [@pedregosa2011sklearn]; all models share the fold assignment, so differences are paired by fold. The **later-scan hold-out** trained on the {{< var n_holdout_train >}} images acquired in 2023 and tested on the {{< var n_holdout >}} scans made in March 2024 ({{< var holdout_st >}} ST, {{< var holdout_oi >}} OI, {{< var holdout_empty >}} empty traps). All traps come from the 2023 season, so this tests a later scanning batch, not a new season. It is also the only evaluation of the previous model on images acquired after it was trained (October 2023); the repeat search found no group spanning 2023 images and March 2024 scans.
 
-No checkpoint was chosen on test images: every model trained for a fixed number of epochs without validation, and the last checkpoint was evaluated. (The 2024 scripts used random folds and evaluated the best checkpoint on the fold they then reported.) All models were scored from stored whole-image predictions with one implementation of the Ultralytics average-precision definition.
+No checkpoint was chosen on test images: every model trained for this study ran for a fixed number of epochs without validation, and the last checkpoint was evaluated. (The 2024 scripts used random folds and evaluated the best checkpoint on the fold they then reported.) All models were scored from stored whole-image predictions with one implementation of the Ultralytics average-precision definition.
 
-Each retrained model also got per-class operating thresholds that maximize F1 on its pooled out-of-fold predictions (v2: ST {{< var thr_st >}}, OI {{< var thr_oi >}}; 2024 recipe: ST {{< var ref_thr_st >}}, OI {{< var ref_thr_oi >}}). At these thresholds we report F1 (a detection matches an annotation of the same class at IoU $\geq$ 0.5), the mean absolute count error per trap and the false detections per empty trap. The hold-out uses the same thresholds unchanged; the pooled out-of-fold set includes the March 2024 scans, so these hold-out metrics are not fully independent of threshold selection. The previous model has no cross-validation predictions and is scored at its app default, 0.25.
+Each retrained model also got per-class operating thresholds that maximize F1 on its pooled out-of-fold predictions (v2: ST {{< var thr_st >}}, OI {{< var thr_oi >}}; 2024 recipe: ST {{< var ref_thr_st >}}, OI {{< var ref_thr_oi >}}). At these thresholds we report F1 (a detection matches an annotation of the same class at IoU $\geq$ 0.5), the mean absolute count error per trap and the false detections per empty trap; both are averaged over trap images, and an empty trap is an image without annotated ST or OI. The hold-out uses the same thresholds unchanged; the pooled out-of-fold set includes the March 2024 scans, so these hold-out metrics are not fully independent of threshold selection. The previous model has no cross-validation predictions and is scored at the local tools' default threshold, 0.25.
 
 ## Statistics
 
-Paired differences are the mean over folds. The selection rule was fixed with 95% t-intervals. Because cross-validation training sets overlap, the intervals reported here use the Nadeau–Bengio correction, which scales the variance by $1/k + n_\text{test}/n_\text{train}$ (here $0.1 + {{< var ratio_test_train >}}$) instead of $1/k$ [@nadeau2003inference]; they are approximate, and the correction changes no decision. Each configuration was trained once per fold (seed 42), so variation across training seeds is not quantified.
+Paired differences are the mean over folds. The selection rule was fixed with 95% t-intervals. Because cross-validation training sets overlap, the intervals reported here use the Nadeau–Bengio correction, which scales the variance by $1/k + n_\text{test}/n_\text{train}$ instead of $1/k$, with $k$ the number of paired folds ($0.1 + {{< var ratio_test_train >}}$ for ten folds, $1/3 + {{< var ratio_test_train >}}$ for three) and a $t$ quantile with $k-1$ degrees of freedom [@nadeau2003inference]; they are approximate, and the correction changes no decision. Each configuration was trained once per fold (seed 42), so variation across training seeds is not quantified.
 
 ## Models and training
 
@@ -124,11 +124,11 @@ Two alternatives ran on the same ten folds: the larger YOLO26l on the same tiles
 
 ## Production model and deployment
 
-The production model is YOLO26s trained with the same recipe on all {{< var n_images >}} images ({{< var n_train_tiles >}} tiles and whole-image views, {{< var train_hours >}} h on one GPU), with the cross-validation thresholds. It is exported to ONNX (fp32, opset 22) with the tile layout and thresholds stored in the model metadata. A standalone Python module runs tiling, merging and thresholds, so the server needs neither PyTorch nor Ultralytics. The ONNX model was checked against the PyTorch model on all {{< var n_images >}} images.
+The production model is YOLO26s trained with the same recipe on all {{< var n_images >}} images ({{< var n_train_tiles >}} tiles and whole-image views, {{< var train_hours >}} h on one GPU), with the cross-validation thresholds. It is exported to ONNX (fp32, opset 22) with the tile layout and thresholds stored in the model metadata. A standalone Python module runs tiling, merging and thresholds, so inference requires neither PyTorch nor Ultralytics. The ONNX model was checked against the PyTorch model on all {{< var n_images >}} images.
 
 ## Use of AI tools
 
-Claude Code (Anthropic, Claude Opus 5.5) assisted with code, analysis and drafting, and Codex (OpenAI, gpt-6.3-astra) reviewed the draft. The author checked all code, numbers and text and takes full responsibility for them.
+Claude Code (Anthropic, Claude Opus 5.5) wrote most of the code and drafted the text under the author's direction; Codex (OpenAI, gpt-6.3-astra) reviewed the manuscript and the release. The author checked all code, numbers and text and takes full responsibility for them.
 
 # Code and data availability {.unnumbered}
 
@@ -140,7 +140,7 @@ This work was funded by Fondazione VRT (12th call, 2024) through the project PES
 
 # Acknowledgements {.unnumbered}
 
-We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset.
+We thank our co-authors on @checola2024, in particular Giorgio Checola, who built and annotated the dataset.
 
 # Competing interests {.unnumbered}
 

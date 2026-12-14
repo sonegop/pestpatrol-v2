@@ -27,7 +27,7 @@ REF, NEW, BIG, KD, B26, DEPLOYED = ("A_v8s_full1280", "D_26s_tile3072", "E_26l_t
                                     "G_26s_tile3072_kdE", "B_26s_full1280", "Z_deployed_v8m640")
 LABELS = {REF: "YOLOv8s, whole image 1280 px (2024 recipe)", B26: "YOLO26s, whole image 1280 px",
           NEW: "YOLO26s, tiles (PEST PATROL v2)", BIG: "YOLO26l, tiles",
-          KD: "YOLO26s, tiles, distilled from YOLO26l", DEPLOYED: "YOLOv8m, 640 px (previous PEST PATROL model, threshold 0.25)"}
+          KD: "YOLO26s, tiles, distilled from YOLO26l", DEPLOYED: "YOLOv8m, 640 px (previous model, local PEST PATROL tools, threshold 0.25)"}
 
 
 def sep(*widths: int) -> str:

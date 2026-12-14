@@ -57,7 +57,19 @@ def test_exif_orientation_applied():
     assert rgb.shape == (800, 600, 3)
 
 
-@pytest.mark.parametrize("payload,name", [(b"not an image", "x.jpg"), (b"hello", "notes.txt")])
+def gif_bytes():
+    buf = io.BytesIO()
+    Image.new("RGB", (64, 64), (230, 220, 40)).save(buf, "GIF")
+    return buf.getvalue()
+
+
+def test_rejects_images_above_pixel_limit():
+    with pytest.raises(ValueError, match="megapixels"):
+        ppapp.read_rgb(png_bytes(800, 600), max_pixels=800 * 600 - 1)
+    assert ppapp.read_rgb(png_bytes(800, 600), max_pixels=800 * 600).shape == (600, 800, 3)
+
+
+@pytest.mark.parametrize("payload,name", [(b"not an image", "x.jpg"), (b"hello", "notes.txt"), (gif_bytes(), "trap.jpg")])
 def test_rejects_bad_uploads(client, payload, name):
     r = client.post("/detect", data={"photo": (io.BytesIO(payload), name)})
     assert r.status_code == 400 and "error" in r.get_json()

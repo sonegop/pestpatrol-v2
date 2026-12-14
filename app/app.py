@@ -14,6 +14,7 @@ import argparse
 import base64
 import io
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -29,12 +30,21 @@ import pestpatrol_tiled as pp  # noqa: E402
 DEFAULT_MODEL = ROOT / "weights" / "pestpatrol_v2_yolo26s_tiles.onnx"
 ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".webp"}
 MAX_UPLOAD_MB = 50
+MAX_PIXELS = 50_000_000  # checked before decoding; a 50 MP RGB image is ~150 MB in memory
+ALLOWED_FORMATS = {"JPEG", "PNG", "TIFF", "BMP", "WEBP"}  # decoded format, not the file name
 CSS_COLORS = {name: "#%02x%02x%02x" % rgb for name, rgb in pp.COLORS.items()}
 
 
-def read_rgb(data: bytes) -> np.ndarray:
-    """Decode an uploaded image to RGB, applying the EXIF orientation that phone photos carry."""
+def read_rgb(data: bytes, max_pixels: int = MAX_PIXELS) -> np.ndarray:
+    """Decode an uploaded image to RGB, applying the EXIF orientation that phone photos carry.
+
+    Format and size are checked on the header, before the pixels are decoded."""
     with Image.open(io.BytesIO(data)) as im:
+        if im.format not in ALLOWED_FORMATS:
+            raise ValueError(f"unsupported image format {im.format}; use one of {', '.join(sorted(ALLOWED_FORMATS))}")
+        w, h = im.size
+        if w * h > max_pixels:
+            raise ValueError(f"image of {w}x{h} px is larger than {max_pixels / 1e6:.0f} megapixels")
         return np.asarray(ImageOps.exif_transpose(im).convert("RGB"))
 
 
@@ -72,8 +82,9 @@ def create_app(model_path: Path) -> Flask:
     info = pp.model_info(session)
     html = page({info.names[c]: t for c, t in info.thresholds.items()})
     app = Flask(__name__)
-    app.json.sort_keys = False  # counts in model class order (ST, OI)
+    app.json.sort_keys = False  # type: ignore[attr-defined]  # DefaultJSONProvider; counts in class order (ST, OI)
     app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
+    one_at_a_time = threading.Lock()  # decoding and inference hold large arrays: no parallel runs
 
     @app.get("/")
     def index():
@@ -86,11 +97,13 @@ def create_app(model_path: Path) -> Flask:
             return jsonify(error="No photo uploaded."), 400
         if Path(f.filename).suffix.lower() not in ALLOWED_EXT:
             return jsonify(error=f"Unsupported file type; use one of {', '.join(sorted(ALLOWED_EXT))}."), 400
-        try:
-            rgb = read_rgb(f.read())
-        except (UnidentifiedImageError, Image.DecompressionBombError, OSError) as e:
-            return jsonify(error=f"Cannot read the image: {e}"), 400
-        return jsonify(analyze(session, rgb))
+        data = f.read()
+        with one_at_a_time:
+            try:
+                rgb = read_rgb(data)
+            except (ValueError, UnidentifiedImageError, Image.DecompressionBombError, OSError) as e:
+                return jsonify(error=f"Cannot read the image: {e}"), 400
+            return jsonify(analyze(session, rgb))
 
     @app.errorhandler(413)
     def too_large(_):
@@ -118,7 +131,7 @@ PAGE = """<!doctype html>
 </style></head><body>
 <h1>PEST PATROL v2: detect <i>S. titanus</i> (ST) and <i>O. ishidae</i> (OI) on a trap photo</h1>
 <p class="note">Legend: {{LEGEND}} Each box shows the class and the model's confidence score (0&ndash;1, not an accuracy).
-Boxes are shown above the validated per-class thresholds ({{THRESHOLDS}}). Inference runs on this computer.</p>
+Boxes are shown above the operating thresholds chosen in cross-validation ({{THRESHOLDS}}). Inference runs on this computer.</p>
 <form id="f"><input type="file" name="photo" accept="image/*" required><button type="submit">Detect</button>
 <span id="status"></span></form>
 <div id="out" hidden><div id="counts"></div>
@@ -127,21 +140,25 @@ Boxes are shown above the validated per-class thresholds ({{THRESHOLDS}}). Infer
 <tbody id="rows"></tbody></table></div>
 <script>
 const f=document.getElementById('f'), st=document.getElementById('status'), view=document.getElementById('view');
+const out=document.getElementById('out'), file=f.querySelector('input'), btn=f.querySelector('button');
+const clear=()=>{out.hidden=true; st.className=''; st.textContent='';};
 view.onclick=()=>view.classList.toggle('zoom');
+file.onchange=clear;
 f.onsubmit=async e=>{
-  e.preventDefault(); st.className=''; st.textContent='Running the model (a few seconds)...';
-  f.querySelector('button').disabled=true;
+  e.preventDefault();
+  const body=new FormData(f);  // before disabling: disabled inputs are not submitted
+  clear(); st.textContent='Running the model (a few seconds)...'; file.disabled=btn.disabled=true;
   try{
-    const r=await fetch('detect',{method:'POST',body:new FormData(f)}); const d=await r.json();
+    const r=await fetch('detect',{method:'POST',body}); const d=await r.json();
     if(!r.ok) throw new Error(d.error||r.statusText);
     document.getElementById('counts').innerHTML=Object.entries(d.counts).map(([k,v])=>`${k}: <b>${v}</b>`).join(' &nbsp; ');
     document.getElementById('img').src=d.image; view.classList.remove('zoom');
     document.getElementById('rows').innerHTML=d.detections.map((x,i)=>
       `<tr><td>${i+1}</td><td>${x.class}</td><td>${x.confidence.toFixed(2)}</td>${x.box.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
-    document.getElementById('out').hidden=false;
+    out.hidden=false;
     const n=d.detections.length; st.textContent=`${n} insect${n===1?'':'s'}, ${d.width}x${d.height} px, ${d.seconds} s`;
   }catch(err){st.className='err'; st.textContent='Error: '+err.message;}
-  finally{f.querySelector('button').disabled=false;}
+  finally{file.disabled=btn.disabled=false;}
 };
 </script></body></html>
 """
@@ -151,11 +168,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", type=Path, default=DEFAULT_MODEL, help="ONNX model exported by build_handover.py")
     ap.add_argument("--port", type=int, default=5050)
-    ap.add_argument("--host", default="127.0.0.1", help="default: this computer only")
     args = ap.parse_args()
     if not args.model.is_file():
         sys.exit(f"model not found: {args.model}")
-    create_app(args.model).run(host=args.host, port=args.port, threaded=True)
+    create_app(args.model).run(host="127.0.0.1", port=args.port, threaded=True)  # this computer only
 
 
 if __name__ == "__main__":
