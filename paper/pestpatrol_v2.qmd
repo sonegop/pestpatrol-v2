@@ -3,7 +3,7 @@ title: "Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky tr
 author:
   - name: Paolo Sonego
     email: paolo.sonego@fmach.it
-    orcid: "[ORCID]"
+    orcid: 0000-0002-8576-0169
     affiliations:
       - name: Fondazione Edmund Mach
         department: "Digital Agriculture Unit, Research and Innovation Centre"
@@ -25,6 +25,8 @@ format:
     colorlinks: true
     default-image-extension: pdf
     keep-tex: false
+    template-partials: [title.tex]
+    fig-pos: "!t"
   docx:
     number-sections: false
     default-image-extension: png

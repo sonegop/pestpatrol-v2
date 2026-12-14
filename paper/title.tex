@@ -1,0 +1,8 @@
+$-- Title block with affiliation, ORCID and contact (the default Quarto partial prints names only)
+$if(title)$
+\title{$title$}
+$endif$
+\author{$for(by-author)$$it.name.literal$\\[4pt]
+{\small $for(it.affiliations)$$it.department$, $it.name$, $it.city$, $it.country$$endfor$}\\[2pt]
+{\small ORCID \href{https://orcid.org/$it.orcid$}{$it.orcid$}\quad\href{mailto:$it.email$}{$it.email$}}$sep$ \and $endfor$}
+\date{$date$}

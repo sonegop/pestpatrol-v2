@@ -86,7 +86,7 @@ uv run pytest -q    # tests/test_distill.py needs the train extra
 
 ## Authorship
 
-The code was written primarily by Claude (Anthropic); Codex (OpenAI) reviewed the preprint. The project was directed by Paolo Sonego (Fondazione Edmund Mach). A detailed description of the project and methods is available in the associated preprint:
+The code was written primarily by Claude (Anthropic); Codex (OpenAI) reviewed the preprint. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A detailed description of the project and methods is available in the associated preprint:
 
 Sonego, P. Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps with PEST PATROL v2 (2026). *bioRxiv*. doi: [to be assigned]
 
