@@ -122,7 +122,7 @@ The production model is YOLO26s trained with the same recipe on all {{< var n_im
 
 ## Use of AI tools
 
-[To confirm: Claude Code (Anthropic, Claude Opus 5.5) assisted with code, analysis and drafting, and Codex (OpenAI, gpt-6.3-astra) reviewed the draft. The author checked all code, numbers and text and takes full responsibility for them.]
+Claude Code (Anthropic, Claude Opus 5.5) assisted with code, analysis and drafting, and Codex (OpenAI, gpt-6.3-astra) reviewed the draft. The author checked all code, numbers and text and takes full responsibility for them.
 
 # Code and data availability {.unnumbered}
 
