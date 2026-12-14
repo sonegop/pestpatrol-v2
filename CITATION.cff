@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software or the model, please cite it as below, together with the dataset paper (Checola et al. 2024)."
+title: "pestpatrol-v2: tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps"
+type: software
+version: 2.0.0
+date-released: "2026-12-14"
+license: AGPL-3.0-only
+repository-code: "https://github.com/sonegop/pestpatrol-v2"
+authors:
+  - family-names: Sonego
+    given-names: Paolo
+    affiliation: "Fondazione Edmund Mach, San Michele all'Adige, Italy"
+keywords:
+  - Scaphoideus titanus
+  - Orientus ishidae
+  - Flavescence dorée
+  - yellow sticky traps
+  - object detection
+  - YOLO26
+# preferred-citation: add the bioRxiv preprint once it has a DOI
+references:
+  - type: article
+    title: "A novel dataset and deep learning object detection benchmark for grapevine pest surveillance"
+    authors:
+      - {family-names: Checola, given-names: Giorgio}
+      - {family-names: Sonego, given-names: Paolo}
+      - {family-names: Zorer, given-names: Roberto}
+      - {family-names: Mazzoni, given-names: Valerio}
+      - {family-names: Ghidoni, given-names: Franca}
+      - {family-names: Gelmetti, given-names: Alberto}
+      - {family-names: Franceschi, given-names: Pietro}
+    journal: "Frontiers in Plant Science"
+    volume: 15
+    start: 1485216
+    year: 2024
+    doi: 10.3389/fpls.2024.1485216
+  - type: data
+    title: "2-class Grapevine Pest Dataset of Scaphoideus titanus and Orientus ishidae on yellow Sticky traps for Insect Detection"
+    authors:
+      - {family-names: Checola, given-names: Giorgio}
+      - {family-names: Sonego, given-names: Paolo}
+      - {family-names: Zorer, given-names: Roberto}
+      - {family-names: Mazzoni, given-names: Valerio}
+      - {family-names: Ghidoni, given-names: Franca}
+      - {family-names: Gelmetti, given-names: Alberto}
+      - {family-names: Franceschi, given-names: Pietro}
+    publisher: {name: Zenodo}
+    year: 2024
+    doi: 10.5281/zenodo.11441757

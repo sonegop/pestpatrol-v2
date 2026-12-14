@@ -1,0 +1,12 @@
+task	candidate	split
+1	G_26s_tile3072_kdE	holdout
+2	G_26s_tile3072_kdE	f1
+3	G_26s_tile3072_kdE	f2
+4	G_26s_tile3072_kdE	f3
+5	G_26s_tile3072_kdE	f4
+6	G_26s_tile3072_kdE	f5
+7	G_26s_tile3072_kdE	f6
+8	G_26s_tile3072_kdE	f7
+9	G_26s_tile3072_kdE	f8
+10	G_26s_tile3072_kdE	f9
+11	G_26s_tile3072_kdE	f10

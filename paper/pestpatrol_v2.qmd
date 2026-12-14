@@ -1,0 +1,146 @@
+---
+title: "Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps with PEST PATROL v2"
+author:
+  - name: Paolo Sonego
+    email: paolo.sonego@fmach.it
+    orcid: "[ORCID]"
+    affiliations:
+      - name: Fondazione Edmund Mach
+        department: "Digital Agriculture Unit, Research and Innovation Centre"
+        city: San Michele all'Adige
+        country: Italy
+date: last-modified
+date-format: "D MMMM YYYY"
+abstract: |
+  Yellow sticky traps are the standard tool for monitoring *Scaphoideus titanus* (ST) and *Orientus ishidae* (OI), the leafhopper vectors of Flavescence dorée. We present PEST PATROL v2, a YOLO26s detector applied to overlapping tiles of high-resolution trap images, trained on the public dataset of Checola et al. (2024). In grouped 10-fold cross-validation it raised mAP50-95 by {{< var d_map_abs >}} over the 2024 recipe re-run on the same folds. On {{< var n_holdout >}} later trap scans held out from training it reached mAP50 {{< var ho_new_map50 >}}, against {{< var ho_ref_map50 >}} for the 2024 recipe and {{< var ho_old_map50 >}} for the previous PEST PATROL model. At thresholds chosen in cross-validation, the mean absolute count error per trap fell from {{< var ho_old_mae_st >}} to {{< var ho_new_mae_st >}} (ST) and from {{< var ho_old_mae_oi >}} to {{< var ho_new_mae_oi >}} (OI) relative to the previous model. The model runs as ONNX on a CPU.
+keywords: [Scaphoideus titanus, Orientus ishidae, Flavescence dorée, yellow sticky traps, object detection, YOLO26]
+bibliography: references.bib
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry: [margin=2.5cm]
+    fontsize: 11pt
+    number-sections: false
+    colorlinks: true
+    default-image-extension: pdf
+    keep-tex: false
+  docx:
+    number-sections: false
+    default-image-extension: png
+---
+
+# Introduction
+
+Flavescence dorée (FD) is the most severe phytoplasma disease of grapevine in Europe and is under quarantine in the European Union. Its main vector is the leafhopper *Scaphoideus titanus* (ST); the mosaic leafhopper *Orientus ishidae* (OI) is a less efficient but widespread second vector [@checola2024 and references therein]. Vector populations are monitored with yellow sticky traps, which entomologists inspect under magnification: a slow job that needs trained staff [@checola2024].
+
+@checola2024 released a dataset of {{< var n_images >}} annotated trap images (field photos, laboratory photos, scans and smart-trap frames from Trentino, 2023) with {{< var n_st >}} ST and {{< var n_oi >}} OI boxes [@checola2024data], and benchmarked YOLOv8 on it: mAP50 0.92 ± 0.02 and mAP50-95 0.66 ± 0.02 in 10-fold cross-validation for YOLOv8s at 1280 px. The model then running in the PEST PATROL tools was an earlier experiment (YOLOv8m at 640 px).
+
+The insects are small. At 1280 px the median scanned insect spans {{< var px_scan_1280 >}} px; cutting images resized to a {{< var long_side >}} px long side into {{< var tile >}} px tiles, as in sliced inference [@akyon2022sahi], brings it to {{< var px_scan_3072 >}} px. Here we evaluate PEST PATROL v2, a YOLO26s detector [@jocher2026yolo26] trained and run on such tiles, on the same public images. We compare it with the 2024 recipe re-run under a stricter protocol and with the previous model on a held-out scanning batch, and test whether a larger model or knowledge distillation adds accuracy.
+
+# Results
+
+## The 2024 recipe under a stricter protocol
+
+We re-ran the 2024 recipe (YOLOv8s, whole image at 1280 px) in grouped 10-fold cross-validation, where repeat images of the same trap stay in one fold and no checkpoint is chosen on test images (Methods). It reached mAP50 {{< var ref_map50 >}} ± {{< var ref_map50_sd >}} and mAP50-95 {{< var ref_map >}} ± {{< var ref_map_sd >}} (@tbl-cv), below the published 0.92 and 0.66, which came from random folds and checkpoint selection on the test fold.
+
+{{< include tables/cv.md >}}
+
+: **Grouped 10-fold cross-validation.** Mean ± SD over folds. YOLO26s on the whole image ran on folds 1 to 3 only. {#tbl-cv}
+
+## PEST PATROL v2 outperforms the 2024 recipe in cross-validation
+
+PEST PATROL v2 reached mAP50 {{< var new_map50 >}} ± {{< var new_map50_sd >}} and mAP50-95 {{< var new_map >}} ± {{< var new_map_sd >}}. It improved mAP50-95 in {{< var new_better_folds >}} of {{< var cv_folds >}} folds (@fig-1, panel b), by {{< var dc_map_txt >}} (@tbl-paired).
+
+On folds 1 to 3, tiles raised YOLO26s mAP50-95 by {{< var dc_tile_txt >}}, in {{< var tile_folds_positive >}} of {{< var tile_folds >}} folds, whereas replacing YOLOv8s with YOLO26s on whole images changed it by {{< var dc_b26_txt >}}. The tiled runs also used a different training schedule (Methods).
+
+{{< include tables/paired.md >}}
+
+: **Paired differences in cross-validation.** Mean over folds and approximate 95% interval with the Nadeau–Bengio correction. Rows 2 and 3 use folds 1 to 3. {#tbl-paired}
+
+At the operating thresholds, the out-of-fold F1 was {{< var oof_f1_st >}} for ST and {{< var oof_f1_oi >}} for OI, the mean absolute count error per trap {{< var oof_mae_st >}} (ST) and {{< var oof_mae_oi >}} (OI), and the false detections per empty trap {{< var oof_fp_st >}} and {{< var oof_fp_oi >}}. These values use thresholds tuned on the same predictions, so they are slightly optimistic.
+
+## Larger and distilled models do not meet the selection criterion
+
+A rule fixed before the results allowed an alternative to replace YOLO26s only if its paired mAP50-95 interval lay above 0. Neither met it: YOLO26l on the same tiles {{< var dc_big_txt >}}, YOLO26s distilled from YOLO26l {{< var dc_kd_txt >}} (@tbl-paired). The plain YOLO26s was kept.
+
+## Later-scan hold-out
+
+Trained on the {{< var n_holdout_train >}} images from 2023 and tested on {{< var n_holdout >}} scans from March 2024, v2 achieved the highest mAP50 ({{< var ho_new_map50 >}}) and mAP50-95 ({{< var ho_new_map >}}), against {{< var ho_ref_map50 >}} and {{< var ho_ref_map >}} for the 2024 recipe and {{< var ho_old_map50 >}} and {{< var ho_old_map >}} for the previous PEST PATROL model (@tbl-holdout). The 2024 recipe produced fewer false OI detections on empty traps ({{< var ho_ref_fp_oi >}} against {{< var ho_new_fp_oi >}}). Against the previous model, the mean absolute count error per trap fell from {{< var ho_old_mae_st >}} to {{< var ho_new_mae_st >}} (ST) and from {{< var ho_old_mae_oi >}} to {{< var ho_new_mae_oi >}} (OI), and false ST detections on empty traps from {{< var ho_old_fp_st >}} to {{< var ho_new_fp_st >}} per trap. @fig-1 (panel a) shows the tiles and detections on one hold-out scan.
+
+The hold-out thresholds come from cross-validation predictions that include the March 2024 scans. Restricting threshold selection to the out-of-fold predictions of the 2023 images (ST {{< var t23_thr_st >}}, OI {{< var t23_thr_oi >}}) changed v2's OI F1 from {{< var ho_new_f1_oi >}} to {{< var t23_f1_oi >}} and its OI count error from {{< var ho_new_mae_oi >}} to {{< var t23_mae_oi >}}; the other operating metrics were unchanged. This check is not fully blind either: the cross-validation models behind those predictions were trained partly on March 2024 scans.
+
+{{< include tables/holdout.md >}}
+
+: **Later-scan hold-out.** Tested on {{< var n_holdout >}} scans from March 2024. The retrained models were trained on the {{< var n_holdout_train >}} images from 2023 and use their cross-validation thresholds; the previous PEST PATROL model was trained in October 2023, outside this protocol, and uses its app threshold, 0.25. F1 and false detections match at IoU $\geq$ 0.5; count error is the mean absolute error per trap. {#tbl-holdout}
+
+::: {#fig-1 layout-ncol=1}
+![](figures/fig1){width=100%}
+
+**PEST PATROL v2 on yellow sticky traps.** **(a)** A hold-out scan (2 ST and 1 OI annotated) with the {{< var tile >}} px tiles at the {{< var long_side >}} px scale and the detections of the model trained without it, at the operating thresholds; crops 1 and 2 enlarge the detected insects. **(b)** mAP50-95 on each of the {{< var cv_folds >}} cross-validation test folds for the 2024 recipe and PEST PATROL v2; grey lines join the same fold, black shows the mean, with the corrected interval of the paired difference.
+:::
+
+## ONNX export for CPU deployment
+
+The production model, trained on all {{< var n_images >}} images, was exported to ONNX. It gave the same per-class counts as PyTorch on {{< var onnx_same_counts >}} of {{< var onnx_images >}} images and matched {{< var onnx_boxes_matched >}} of {{< var onnx_boxes >}} boxes (IoU $\geq$ 0.9). On a laptop CPU (Intel Core i7-12700H, ONNX Runtime {{< var ort >}}) it took a median {{< var cpu_sec_median >}} s per image (90th percentile {{< var cpu_sec_p90 >}} s).
+
+# Discussion
+
+The three-fold comparison suggests that retaining more image detail through tiling contributed to the improvement, although the training schedules also differed. Neither a larger model nor distillation met the selection criterion, so the deployed model is the plain YOLO26s.
+
+The hold-out numbers are the better guide for new scans. For the two retrained models they are lower than in cross-validation: the training set is smaller ({{< var n_holdout_train >}} images), and the March 2024 scans may differ from the 2023 images. The weakest points are OI (hold-out F1 {{< var ho_new_f1_oi >}}) and false ST detections on empty traps ({{< var ho_new_fp_st >}} per trap).
+
+The limits are those of the dataset. All traps are of one brand, from one region and one season (Trentino, 2023), and the hold-out contains scans only. Accuracy on other traps, cameras or regions is untested, and so is agreement with entomologists' counts on new field traps. The previous PEST PATROL model was not the best configuration of the 2024 paper, so its comparison measures the update for users, not progress over the 2024 benchmark: that comparison is the paired one in @tbl-paired.
+
+# Methods
+
+## Data and evaluation design
+
+All {{< var n_images >}} images ({{< var n_empty >}} without insects) and their labels come from the public dataset [@checola2024data], in its 'bright' variant cropped to the trap. The experimental unit is the trap image. Some traps were photographed or scanned more than once, so repeats were searched with DINOv2 image embeddings [@oquab2023dinov2] and verified with SIFT keypoints and a RANSAC homography [@lowe2004sift; @fischler1981ransac]. Image pairs with at least 150 inliers (unrelated traps reach at most 120, from the printed logo and grid) were joined into {{< var n_dup_groups >}} groups covering {{< var n_dup_images >}} images; smart-trap frames, which show one fixed scene, were grouped by week. Groups never cross a split.
+
+Two evaluations were planned before training. **Grouped 10-fold cross-validation** used all {{< var n_images >}} images, stratified by image source (StratifiedGroupKFold, seed 42) [@pedregosa2011sklearn]; all models share the fold assignment, so differences are paired by fold. The **later-scan hold-out** trained on the {{< var n_holdout_train >}} images acquired in 2023 and tested on the {{< var n_holdout >}} scans made in March 2024 ({{< var holdout_st >}} ST, {{< var holdout_oi >}} OI, {{< var holdout_empty >}} empty traps). All traps come from the 2023 season, so this tests a later scanning batch, not a new season. It is also the only evaluation of the previous PEST PATROL model on images acquired after it was trained (October 2023); the repeat search found no group spanning 2023 images and March 2024 scans.
+
+No checkpoint was chosen on test images: every model trained for a fixed number of epochs without validation, and the last checkpoint was evaluated. (The 2024 scripts used random folds and evaluated the best checkpoint on the fold they then reported.) All models were scored from stored whole-image predictions with one implementation of the Ultralytics average-precision definition.
+
+Each retrained model also got per-class operating thresholds that maximize F1 on its pooled out-of-fold predictions (v2: ST {{< var thr_st >}}, OI {{< var thr_oi >}}; 2024 recipe: ST {{< var ref_thr_st >}}, OI {{< var ref_thr_oi >}}). At these thresholds we report F1 (a detection matches an annotation of the same class at IoU $\geq$ 0.5), the mean absolute count error per trap and the false detections per empty trap. The hold-out uses the same thresholds unchanged; the pooled out-of-fold set includes the March 2024 scans, so these hold-out metrics are not fully independent of threshold selection. The previous model has no cross-validation predictions and is scored at its app default, 0.25.
+
+## Statistics
+
+Paired differences are the mean over folds. The selection rule was fixed with 95% t-intervals. Because cross-validation training sets overlap, the intervals reported here use the Nadeau–Bengio correction, which scales the variance by $1/k + n_\text{test}/n_\text{train}$ (here $0.1 + {{< var ratio_test_train >}}$) instead of $1/k$ [@nadeau2003inference]; they are approximate, and the correction changes no decision. Each configuration was trained once per fold (seed 42), so variation across training seeds is not quantified.
+
+## Models and training
+
+The 2024 recipe is YOLOv8s on the whole image at 1280 px, default augmentation, 300 epochs [@jocher2023ultralytics]. PEST PATROL v2 is YOLO26s [@jocher2026yolo26], pretrained on COCO, trained on tiles. Each image is resized to a {{< var long_side >}} px long side and cut into {{< var tile >}} px tiles with {{< var overlap >}} px overlap. Training keeps every tile, empty ones included, and a box enters a tile when at least half of it is inside. One whole-image view per image, resized to {{< var tile >}} px, covers insects too large for the overlap. Training ran for {{< var epochs >}} epochs at batch {{< var batch >}}, with mosaic augmentation switched off for the last {{< var close_mosaic >}} epochs and otherwise default settings (Ultralytics {{< var ultralytics >}}, PyTorch {{< var torch >}}, one {{< var gpu >}} GPU).
+
+At inference the image is tiled in the same way and the tiles are predicted in batches. A box within 4 px of an interior tile border is dropped, because an insect smaller than the overlap appears whole in the neighbouring tile; the whole-image view adds only objects longer than half the overlap; class-wise non-maximum suppression (IoU 0.5) merges the rest.
+
+Two alternatives ran on the same ten folds: the larger YOLO26l on the same tiles, and YOLO26s distilled from it [@hinton2015distilling] (classification and box terms on the teacher's outputs). YOLO26s on whole images at 1280 px (300 epochs) ran on folds 1 to 3, to compare tiles and whole images with the same detector; the two configurations also differ in training schedule.
+
+## Production model and deployment
+
+The production model is YOLO26s trained with the same recipe on all {{< var n_images >}} images ({{< var n_train_tiles >}} tiles and whole-image views, {{< var train_hours >}} h on one GPU), with the cross-validation thresholds. It is exported to ONNX (fp32, opset 22) with the tile layout and thresholds stored in the model metadata. A standalone Python module runs tiling, merging and thresholds, so the server needs neither PyTorch nor Ultralytics. The ONNX model was checked against the PyTorch model on all {{< var n_images >}} images.
+
+## Use of AI tools
+
+[To confirm: Claude Code (Anthropic, Claude Opus 5.5) assisted with code, analysis and drafting, and Codex (OpenAI, gpt-6.3-astra) reviewed the draft. The author checked all code, numbers and text and takes full responsibility for them.]
+
+# Code and data availability {.unnumbered}
+
+Images and labels: Zenodo, doi:[10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757) (CC BY 4.0) [@checola2024data]. Code, model weights and the ONNX inference module: <https://github.com/sonegop/pestpatrol-v2>, archived on Zenodo, doi:[DOI to be assigned], under AGPL-3.0, the licence of Ultralytics YOLO. The numbers and tables in this paper are generated by `scripts/paper_numbers.py` and `scripts/paper_sensitivity.py`, and Figure 1 by `scripts/paper_figure.py`, from the stored predictions.
+
+# Funding {.unnumbered}
+
+This work was funded by Fondazione VRT (12th call, 2024) through the project PEST PATROL.
+
+# Acknowledgements {.unnumbered}
+
+We thank Giorgio Checola and the co-authors of the 2024 paper, who built and annotated the dataset, and Pietro Franceschi, PI of PEST PATROL.
+
+# Competing interests {.unnumbered}
+
+The author declares no competing interests.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

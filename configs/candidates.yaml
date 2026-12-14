@@ -1,0 +1,34 @@
+# Teacher-search candidates (round 1). Every candidate is trained with a fixed schedule and
+# evaluated on its last checkpoint (no checkpoint selection on test images).
+defaults:
+  seed: 42
+  workers: 8
+  batch: 16
+  cache: ram
+  optimizer: auto
+  close_mosaic: 10
+  epochs: 300
+
+candidates:
+  # Reference: best configuration of Checola et al. 2024 (YOLOv8s, 1280 px, default augmentation)
+  A_v8s_full1280: {weights: yolov8s.pt, mode: full, imgsz: 1280}
+  # Same size/resolution, current architecture
+  B_26s_full1280: {weights: yolo26s.pt, mode: full, imgsz: 1280}
+  # Capacity + resolution, full image (insects ~45 px on scans at 1920)
+  C_26l_full1920: {weights: yolo26l.pt, mode: full, imgsz: 1920, batch: 8}
+  # Tiles: long side 3072 (insects ~70 px on scans, ~40 px on phone photos), 1024 px tiles
+  D_26s_tile3072:
+    {weights: yolo26s.pt, mode: tiles, tiles: {long_side: 3072, tile: 1024, overlap: 320},
+     imgsz: 1024, epochs: 60, close_mosaic: 5, cache: false}
+  E_26l_tile3072:
+    {weights: yolo26l.pt, mode: tiles, tiles: {long_side: 3072, tile: 1024, overlap: 320},
+     imgsz: 1024, epochs: 60, close_mosaic: 5, cache: false}
+  # Round 2 student: D distilled from E (teacher checkpoint of the same split)
+  F_26s_tile3072_kdE:
+    {weights: yolo26s.pt, mode: tiles, tiles: {long_side: 3072, tile: 1024, overlap: 320},
+     imgsz: 1024, epochs: 60, close_mosaic: 5, cache: false, teacher: E_26l_tile3072}
+  # F rerun after the fix (code commit after 2026-12-11): teacher forward in fp32 outside autocast.
+  # F's fp16 teacher overflowed on some augmented batches -> NaN distillation loss -> 2 of 4 runs diverged.
+  G_26s_tile3072_kdE:
+    {weights: yolo26s.pt, mode: tiles, tiles: {long_side: 3072, tile: 1024, overlap: 320},
+     imgsz: 1024, epochs: 60, close_mosaic: 5, cache: false, teacher: E_26l_tile3072}

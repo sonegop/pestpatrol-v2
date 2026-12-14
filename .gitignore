@@ -1,0 +1,15 @@
+# local runs and caches
+/outputs/
+/runs/
+/logs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.sif
+slurm/env.sh
+# rendered paper (regenerate with quarto)
+paper/*.pdf
+paper/*.docx
+paper/*.html
+paper/.quarto/

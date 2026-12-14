@@ -1,0 +1,36 @@
+# Training and evaluation environment for pestpatrol-v2 (Apptainer).
+#   apptainer build pestpatrol_v2.sif container/pestpatrol_v2.def
+# Same base image and Ultralytics version as the runs in results/ (torch 2.4.1+cu124, ultralytics 8.4.19,
+# Python 3.11). The image used for those runs was built from an unpinned definition, so other packages
+# may differ in minor version; the run manifests in results/ record the versions that mattered.
+Bootstrap: docker
+From: pytorch/pytorch:2.4.1-cuda12.4-cudnn9-devel
+
+%environment
+    export YOLO_AUTOINSTALL=false
+    export ULTRALYTICS_HUB=false
+    export HOME=/tmp
+    export ULTRALYTICS_CONFIG_DIR=/tmp/ultralytics_config
+    export MPLCONFIGDIR=/tmp/matplotlib
+    export PYTHONNOUSERSITE=1
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libxcb1 \
+        && rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir "ultralytics==8.4.19" scikit-learn scipy pyyaml timm onnx onnxslim onnxruntime pytest
+    # headless OpenCV: no libGL needed inside the container
+    pip install --no-cache-dir --force-reinstall --no-deps "opencv-python-headless>=4.6.0"
+
+    # ultralytics binds cv2.imshow at import; make that safe with headless OpenCV (same patch as the original image)
+    python - <<'PYEOF'
+from pathlib import Path
+import importlib.util
+spec = importlib.util.find_spec("ultralytics.utils.patches")
+p = Path(spec.origin)
+src = p.read_text()
+if "_imshow = cv2.imshow" in src:
+    p.write_text(src.replace("_imshow = cv2.imshow", '_imshow = getattr(cv2, "imshow", lambda *a, **kw: None)'))
+PYEOF
+
+%test
+    python -c "import torch, ultralytics, cv2; print(torch.__version__, ultralytics.__version__, cv2.__version__)"

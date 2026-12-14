@@ -1,0 +1,64 @@
+{
+ "candidate": "B_26s_full1280",
+ "split": "holdout",
+ "spec": {
+  "seed": 42,
+  "workers": 8,
+  "batch": 16,
+  "cache": "ram",
+  "optimizer": "auto",
+  "close_mosaic": 10,
+  "epochs": 300,
+  "weights": "yolo26s.pt",
+  "mode": "full",
+  "imgsz": 1280
+ },
+ "smoke": false,
+ "n_train_images": 385,
+ "n_test_images": 230,
+ "n_train_samples": 385,
+ "teacher_last_pt_sha256": null,
+ "weights_init": "yolo26s.pt",
+ "weights_init_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+ "last_pt": "<SCRATCH>/model_v2/runs/B_26s_full1280/holdout/train/weights/last.pt",
+ "last_pt_sha256": "6461bf0b95f298ea420f8e425169004c5cd52263433ef30635c5f3108c1a8c3c",
+ "folds_csv_sha256": "d7123a0d422ab5e88e2dde2ddd126b0bf045c8cbbb566a7c9fc561d646730947",
+ "candidates_yaml_sha256": "4b8ebd647637a7808a1413103683468b8561b7658ff94654e3b66653cfca6873",
+ "code_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dataset.py": "99e86ab768bd7ff1e4f0376bb0082ad0800d2415d5614577640e095450e92395",
+  "distill.py": "5aaa99744584f993bf84d35db3ead7bf96825d9a5515716040c74ad8fb92b973",
+  "folds.py": "8e63b8995cdd2372d40d0983376e229d0b7293e6046ecf40f7c6efb1aaa1094f",
+  "groups.py": "dbbf2bd2f12b5cdb155739b2591da1e48970a96d0c51024ff9fcea9aadbefdb4",
+  "metrics.py": "1ce1f6f80b13683eef4f80aeaf658a74e4666f3dd50b028dbecc8a715396a91d",
+  "predict.py": "e23eeb927535937702144c80b06fcdbc67d1d907986aea2c8d3ecd15db9ca4d3",
+  "tiling.py": "334b1f9e4c116166b3c6d5d6f3cb0ef95f03f105de04c12ba6110cddd2612334"
+ },
+ "versions": {
+  "python": "3.11.9",
+  "torch": "2.4.1+cu124",
+  "cuda": "12.4",
+  "ultralytics": "8.4.19",
+  "gpu": "NVIDIA L40"
+ },
+ "train_kwargs": {
+  "seed": 42,
+  "workers": 2,
+  "batch": 16,
+  "cache": "ram",
+  "optimizer": "auto",
+  "close_mosaic": 10,
+  "epochs": 300,
+  "imgsz": 1280
+ },
+ "cpus": 2,
+ "slurm": {
+  "job": "768474",
+  "array_task": "3",
+  "node": "<gpu-node>"
+ },
+ "seconds": {
+  "train": 2974,
+  "predict": 42
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "candidate": "Z_deployed_v8m640",
+ "split": "holdout",
+ "weights": "<LOCAL>",
+ "weights_sha256": "12b99759aa29ff49d08385c80fd311c4abdd90a13520080264f3d7505b1cd1cd",
+ "imgsz": 640,
+ "n_test_images": 230,
+ "note": "existing checkpoint, not retrained"
+}

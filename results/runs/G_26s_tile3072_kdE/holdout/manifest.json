@@ -1,0 +1,70 @@
+{
+ "candidate": "G_26s_tile3072_kdE",
+ "split": "holdout",
+ "spec": {
+  "seed": 42,
+  "workers": 8,
+  "batch": 16,
+  "cache": false,
+  "optimizer": "auto",
+  "close_mosaic": 5,
+  "epochs": 60,
+  "weights": "yolo26s.pt",
+  "mode": "tiles",
+  "tiles": {
+   "long_side": 3072,
+   "tile": 1024,
+   "overlap": 320
+  },
+  "imgsz": 1024,
+  "teacher": "E_26l_tile3072"
+ },
+ "smoke": false,
+ "n_train_images": 385,
+ "n_test_images": 230,
+ "n_train_samples": 4125,
+ "teacher_last_pt_sha256": "1994daf79157ee7fef5cc1f1aeb43c381053ca80a450f34f3c6d88c28da69f6c",
+ "weights_init": "yolo26s.pt",
+ "weights_init_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+ "last_pt": "<SCRATCH>/model_v2/runs/G_26s_tile3072_kdE/holdout/train/weights/last.pt",
+ "last_pt_sha256": "5441809f0bf0767a23b6ff83942e6affa0a11982e6182e0b64ac22d6dd47fdfe",
+ "folds_csv_sha256": "d7123a0d422ab5e88e2dde2ddd126b0bf045c8cbbb566a7c9fc561d646730947",
+ "candidates_yaml_sha256": "bde430594da5e36b27853475fa9df4b6599243569fe39fcfc440b53a16053b50",
+ "code_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dataset.py": "99e86ab768bd7ff1e4f0376bb0082ad0800d2415d5614577640e095450e92395",
+  "distill.py": "18fed429bd5cad5adef39b68a8bffb80117d0a766be2c07ac9473a8188e79302",
+  "folds.py": "8e63b8995cdd2372d40d0983376e229d0b7293e6046ecf40f7c6efb1aaa1094f",
+  "groups.py": "dbbf2bd2f12b5cdb155739b2591da1e48970a96d0c51024ff9fcea9aadbefdb4",
+  "metrics.py": "1ce1f6f80b13683eef4f80aeaf658a74e4666f3dd50b028dbecc8a715396a91d",
+  "predict.py": "e23eeb927535937702144c80b06fcdbc67d1d907986aea2c8d3ecd15db9ca4d3",
+  "tiling.py": "334b1f9e4c116166b3c6d5d6f3cb0ef95f03f105de04c12ba6110cddd2612334"
+ },
+ "versions": {
+  "python": "3.11.9",
+  "torch": "2.4.1+cu124",
+  "cuda": "12.4",
+  "ultralytics": "8.4.19",
+  "gpu": "NVIDIA L40"
+ },
+ "train_kwargs": {
+  "seed": 42,
+  "workers": 2,
+  "batch": 16,
+  "cache": false,
+  "optimizer": "auto",
+  "close_mosaic": 5,
+  "epochs": 60,
+  "imgsz": 1024
+ },
+ "cpus": 2,
+ "slurm": {
+  "job": "770239",
+  "array_task": "1",
+  "node": "<gpu-node>"
+ },
+ "seconds": {
+  "train": 6708,
+  "predict": 50
+ }
+}

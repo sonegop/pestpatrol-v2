@@ -1,0 +1,106 @@
+b26_folds: 3
+batch: 16
+close_mosaic: 5
+cpu_sec_median: '1.8'
+cpu_sec_p90: '4.4'
+cv_folds: 10
+d_b26: -0.002 [-0.022, +0.017]
+d_b26_txt: -0.002 (95% CI -0.022 to +0.017)
+d_big: +0.004 [-0.005, +0.013]
+d_big_txt: +0.004 (95% CI -0.005 to +0.013)
+d_kd: +0.005 [-0.009, +0.018]
+d_kd_txt: +0.005 (95% CI -0.009 to +0.018)
+d_map: +0.064 [+0.045, +0.083]
+d_map50: +0.052 [+0.031, +0.073]
+d_map50_txt: +0.052 (95% CI +0.031 to +0.073)
+d_map_abs: 0.064 (approximate 95% CI 0.036 to 0.091)
+d_map_txt: +0.064 (95% CI +0.045 to +0.083)
+dc_b26_txt: -0.002 (95% CI -0.025 to +0.020)
+dc_big_txt: +0.004 (95% CI -0.009 to +0.018)
+dc_kd_txt: +0.005 (95% CI -0.015 to +0.024)
+dc_map_txt: +0.064 (95% CI +0.036 to +0.091)
+dc_tile_txt: +0.056 (95% CI +0.022 to +0.089)
+epochs: 60
+gpu: NVIDIA L40
+ho_new_f1_oi: '0.800'
+ho_new_f1_st: '0.818'
+ho_new_fp_oi: '0.29'
+ho_new_fp_st: '0.33'
+ho_new_mae_oi: '0.67'
+ho_new_mae_st: '0.46'
+ho_new_map: '0.553'
+ho_new_map50: '0.856'
+ho_old_fp_oi: '0.96'
+ho_old_fp_st: '2.33'
+ho_old_mae_oi: '1.77'
+ho_old_mae_st: '2.07'
+ho_old_map: '0.340'
+ho_old_map50: '0.595'
+ho_ref_fp_oi: '0.14'
+ho_ref_map: '0.404'
+ho_ref_map50: '0.632'
+holdout_empty: 49
+holdout_oi: 493
+holdout_st: 340
+holdout_train_hours: '1.1'
+long_side: 3072
+n_dup_groups: 9
+n_dup_images: 25
+n_empty: 150
+n_holdout: 230
+n_holdout_train: 385
+n_images: 615
+n_oi: 1506
+n_st: 1329
+n_train_tiles: 6195
+new_better_folds: 10
+new_map: '0.684'
+new_map50: '0.959'
+new_map50_sd: '0.019'
+new_map_sd: '0.029'
+onnx_boxes: 2980
+onnx_boxes_matched: 2980
+onnx_images: 615
+onnx_same_counts: 615
+oof_f1_oi: '0.906'
+oof_f1_st: '0.938'
+oof_fp_oi: '0.03'
+oof_fp_st: '0.07'
+oof_mae_oi: '0.24'
+oof_mae_st: '0.20'
+ort: 1.21.1
+overlap: 320
+px_photo_1280: 79
+px_photo_3072: 189
+px_scan_1280: 34
+px_scan_3072: 82
+ratio_test_train: '0.11'
+ref_map: '0.620'
+ref_map50: '0.906'
+ref_map50_sd: '0.045'
+ref_map_sd: '0.044'
+ref_thr_oi: '0.55'
+ref_thr_st: '0.50'
+seed: 42
+src_field: 18
+src_lab_IMG: 127
+src_lab_PXL: 30
+src_scan_2023: 160
+src_scan_2024: 230
+src_smarttrap: 50
+t23_f1_oi: '0.798'
+t23_f1_st: '0.818'
+t23_fp_oi: '0.29'
+t23_fp_st: '0.33'
+t23_mae_oi: '0.63'
+t23_mae_st: '0.46'
+t23_thr_oi: '0.50'
+t23_thr_st: '0.60'
+thr_oi: '0.55'
+thr_st: '0.60'
+tile: 1024
+tile_folds: 3
+tile_folds_positive: 3
+torch: 2.4.1+cu124
+train_hours: '1.7'
+ultralytics: 8.4.19
