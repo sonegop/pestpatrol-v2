@@ -15,6 +15,7 @@ git clone https://github.com/sonegop/pestpatrol-v2.git
 cd pestpatrol-v2
 uv sync                       # ONNX inference
 uv sync --extra analysis      # + paper numbers and figure from results/
+uv sync --extra app           # + browser app (app/app.py)
 uv sync --extra train         # + training (the runs in results/ used container/pestpatrol_v2.def)
 ```
 
@@ -35,6 +36,15 @@ cv2.imwrite("annotated.jpg", cv2.cvtColor(pp.draw(rgb, dets, names), cv2.COLOR_R
 ```
 
 The ONNX file carries the tile layout and the operating thresholds (ST 0.60, OI 0.55) in its metadata, so `detect` needs no settings. A median trap image takes 1.8 s on a laptop CPU (Intel Core i7-12700H). `onnx_insect_prediction_tiled` has the same signature as the detection function of the DigiAgriApp server (not yet tested inside it).
+
+## Browser app
+
+A one-page app to try the model on your own photos: upload a trap image, click **Detect**, and see the boxes with class and confidence score, the counts per species and a table of detections. Inference runs locally on the CPU with the ONNX model in `weights/`.
+
+```bash
+uv sync --extra app
+uv run python app/app.py      # open http://127.0.0.1:5050; click the image to zoom
+```
 
 ## Model
 
@@ -80,7 +90,7 @@ The decisions taken along the way, with dates, are in [docs/methods-log.md](docs
 ## Development
 
 ```bash
-uv sync --extra analysis --group dev
+uv sync --extra analysis --extra app --group dev
 uv run pytest -q    # tests/test_distill.py needs the train extra
 ```
 
