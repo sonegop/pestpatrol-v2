@@ -260,20 +260,20 @@ def alternatives(fu: Path) -> list[dict[str, Any]]:
     cv = j["cv_score"]["original labels"]["own thresholds"]["count error, all images"]["macro"]
     rel = "relative change of the macro count error against v2"
     rows = []
-    for key, what in (("2024 recipe", "2024 recipe (YOLOv8s, whole image)"), ("YOLO26l", "YOLO26l"), ("distilled", "YOLO26s distilled from YOLO26l")):
+    for key, what in (("2024 recipe", "2024 recipe"), ("YOLO26l", "YOLO26l"), ("distilled", "Distilled YOLO26s")):
         rows.append({"change": what, "evaluation": "grouped CV", "seeds": 1, "ref": m["models"]["v2"]["MAE macro"], "new": m["models"][key]["MAE macro"], "rel": m[rel][key]})
         rows.append({"change": what, "evaluation": "hold-out", "seeds": 1, "ref": ho["models"]["v2"]["MAE macro"], "new": ho["models"][key]["MAE macro"], "rel": ho[rel][key]})
     rows.append({"change": "Flips and quarter-turns", "evaluation": "hold-out (screen)", "seeds": 3, "ref": sc["recipes"]["v2"]["MAE macro"]["mean"],
                  "new": sc["recipes"]["turns"]["MAE macro"]["mean"], "rel": sc["relative change of the macro count error"]["turns vs v2"]})
     rows.append({"change": "Flips and quarter-turns", "evaluation": "grouped CV", "seeds": 2, "ref": cv["v2"], "new": cv["turns"], "rel": cv["relative change"]})
-    rows.append({"change": "Open images of Dho et al. added (reference: flips and quarter-turns)", "evaluation": "hold-out (screen)", "seeds": 3,
+    rows.append({"change": "Open images of Dho et al. added", "evaluation": "hold-out (screen)", "seeds": 3,
                  "ref": sc["recipes"]["turns"]["MAE macro"]["mean"], "new": sc["recipes"]["turns_turin"]["MAE macro"]["mean"],
                  "rel": sc["relative change of the macro count error"]["turns_turin vs turns"]})
     return rows
 
 
 def table_alternatives(fu: Path) -> str:
-    lines = ["| Change | Evaluation | Seeds | Count error, reference / change | Relative change, % [95% CI] |", sep(36, 14, 6, 18, 22)]
+    lines = ["| Change | Evaluation | Seeds | Count error, reference / change | Relative change, % [95% CI] |", sep(26, 18, 6, 18, 28)]
     lines += [f"| {r['change']} | {r['evaluation']} | {r['seeds']} | {f3(r['ref'])} / {f3(r['new'])} | {pct_cell(r['rel'])} |" for r in alternatives(fu)]
     return "\n".join(lines) + "\n"
 

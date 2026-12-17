@@ -82,8 +82,7 @@ uv run python scripts/paper_numbers.py --summary results/summary/summary.json \
 uv run python scripts/paper_figure.py --data $DATA --image 20240318_143822_0080.jpg \
     --pred results/runs/D_26s_tile3072/holdout/predictions.json --summary results/summary/summary.json \
     --sensitivity results/summary/sensitivity.json --out paper/figures/fig1.pdf
-uv run python scripts/paper_figure2.py --out paper/figures/fig2.pdf
-uv run python scripts/paper_figure3.py --turin $TURIN --out paper/figures/fig3.pdf
+uv run python scripts/paper_figure2.py --turin $TURIN --out paper/figures/fig2.pdf
 quarto render paper/pestpatrol_v2.qmd
 ```
 
