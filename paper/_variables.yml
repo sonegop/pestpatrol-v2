@@ -84,6 +84,8 @@ ext_prec_oi: '0.68'
 ext_prec_st: '0.85'
 ext_rec_oi: '0.51'
 ext_rec_st: '0.44'
+ext_res_map: '0.246'
+ext_res_map50: '0.631'
 ext_reserved: 185
 ext_sec: '2.5'
 ext_st: 1093
@@ -186,8 +188,11 @@ sc_v2_mae_seeds: 0.567, 0.539 and 0.546
 sc_warmup: 3.0
 scd_days: 6
 scd_tt_mae: '0.201'
+scd_tt_map50: '0.945'
+scd_tt_map50_range: 0.941 to 0.947
 scd_tt_minus_turns: -0.310 (95% CI -0.399 to -0.224)
 scd_turns_mae: '0.511'
+scd_turns_map50: '0.661'
 scd_turns_minus_v2: -0.083 (95% CI -0.129 to -0.058)
 scd_v2_mae: '0.594'
 scd_zero: '1.097'

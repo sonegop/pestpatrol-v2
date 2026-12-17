@@ -134,13 +134,17 @@ def followup_vars(fu: Path) -> dict:
     v |= {f"scd_{name}_mae": f3(d["recipes"][r]["MAE macro"]["mean"]) for r, name in (("v2", "v2"), ("turns", "turns"), ("turns_turin", "tt"))}
     v |= {"scd_zero": f3(d["recipes"]["v2"]["zero-count MAE macro"]["mean"]), "scd_days": d["capture days"],
           "scd_tt_minus_turns": ci_val(d["turns_turin minus turns"]["MAE macro"]), "scd_turns_minus_v2": ci_val(d["turns minus v2"]["MAE macro"])}
+    tt = d["recipes"]["turns_turin"]["mAP50"]
+    v |= {"scd_tt_map50": f3(tt["mean"]), "scd_tt_map50_range": f"{f3(min(tt['seeds']))} to {f3(max(tt['seeds']))}",
+          "scd_turns_map50": f3(d["recipes"]["turns"]["mAP50"]["mean"])}
     # frozen v2 on the images of Dho et al., run once
     t = j["turin_test"]
     a, sh = t["all"], t["all"]["shipped"]
     v |= {"ext_images": a["images"], "ext_days": a["capture days"], "ext_empty": a["empty images"], "ext_st": a["ST"], "ext_oi": a["OI"],
           "ext_open": t["open (train + validation)"]["images"], "ext_reserved": t["reserved (test)"]["images"],
           "ext_mae": ci_val(sh["MAE macro"]), "ext_zero": f3(sh["zero-count MAE macro"][0]), "ext_map50": f3(sh["mAP50"]), "ext_map": f3(sh["mAP50_95"]),
-          "ext_native_change": ci_val(a["native minus shipped"]["MAE macro"]), "ext_sec": f"{t['seconds']['shipped'] / a['images']:.1f}"}
+          "ext_native_change": ci_val(a["native minus shipped"]["MAE macro"]), "ext_sec": f"{t['seconds']['shipped'] / a['images']:.1f}",
+          "ext_res_map50": f3(t["reserved (test)"]["shipped"]["mAP50"]), "ext_res_map": f3(t["reserved (test)"]["shipped"]["mAP50_95"])}
     for n in ("ST", "OI"):
         k = n.lower()
         v |= {f"ext_mae_{k}": f2(sh[f"MAE {n}"][0]), f"ext_bias_{k}": f2(sh[f"bias {n}"][0]), f"ext_f1_{k}": f3(sh[f"F1 {n}"][0]),
