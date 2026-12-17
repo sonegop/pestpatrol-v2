@@ -74,6 +74,7 @@ for s in "turin_test.py score --turin $TURIN" "turin_errors.py --turin $TURIN" "
          "mae_power.py --data $DATA" "ruler.py --data $DATA"; do uv run python scripts/followup/$s; done
 uv run python scripts/paper_sensitivity.py --runs results/runs --data $DATA --folds configs/folds.csv \
     --summary results/summary/summary.json --out results/summary/sensitivity.json
+uv run python scripts/followup/review_checks.py --data $DATA --turin $TURIN   # needs sensitivity.json
 uv run python scripts/paper_numbers.py --summary results/summary/summary.json \
     --check results/onnx_check/check_all.json --production results/production/manifest.json \
     --holdout-run results/runs/D_26s_tile3072/holdout/manifest.json --data $DATA \
@@ -81,8 +82,8 @@ uv run python scripts/paper_numbers.py --summary results/summary/summary.json \
 uv run python scripts/paper_figure.py --data $DATA --image 20240318_143822_0080.jpg \
     --pred results/runs/D_26s_tile3072/holdout/predictions.json --summary results/summary/summary.json \
     --sensitivity results/summary/sensitivity.json --out paper/figures/fig1.pdf
-uv run python scripts/paper_figure2.py --turin $TURIN --out paper/figures/fig2.pdf
-uv run python scripts/paper_figure3.py --out paper/figures/fig3.pdf
+uv run python scripts/paper_figure2.py --out paper/figures/fig2.pdf
+uv run python scripts/paper_figure3.py --turin $TURIN --out paper/figures/fig3.pdf
 quarto render paper/pestpatrol_v2.qmd
 ```
 

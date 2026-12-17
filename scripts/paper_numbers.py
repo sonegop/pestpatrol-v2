@@ -170,9 +170,74 @@ def followup_vars(fu: Path) -> dict:
     review = json.loads((fu.parents[1] / "followup/label_review.json").read_text()).values()
     v |= {"rv_n": len(review), "rv_unsure": sum(r["final"] == "unsure" for r in review),
           **{f"rv_{k}": sum(r["kind"] == k for r in review) for k in ("add", "species", "remove")}}
-    v |= {"xf_ref_change_s": f"{100 * ch['2024 recipe'][0]:.1f}%", "sc_turns_change_s": pct_short(rel["turns vs v2"]),
-          "cvf_change_s": pct_short(own["count error, all images"]["macro"]["relative change"]), "ext_mae_v": f3(sh["MAE macro"][0])}
+    v |= {"xf_ref_reduction_s": f"{100 * (1 - 1 / (1 + ch['2024 recipe'][0])):.0f}%",
+          "sc_turns_change_s": pct_short(rel["turns vs v2"]),
+          "cvf_change_s": pct_short(own["count error, all images"]["macro"]["relative change"]), "ext_mae_v": f3(sh["MAE macro"][0]),
+          "xf_big_lo": f"{-100 * ch['YOLO26l'][1]:.0f}%", "xf_kd_lo": f"{-100 * ch['distilled'][1]:.0f}%"}
+    return v | review_vars(j["review_checks"])
+
+
+def pc(x: float) -> str:
+    return f"{100 * x:.0f}%"
+
+
+def review_vars(rc: dict) -> dict:
+    """Variables from scripts/followup/review_checks.py (post hoc, after the manuscript review)."""
+    h, v = rc["hold-out"], {}
+    crowd, other = (h[k] for k in h if k.endswith("OI") and "scans with" in k), (h[k] for k in h if k.startswith("other"))
+    crowd, other = next(crowd), next(other)
+    mc, mo = crowd["models"], other["models"]
+    v |= {"rc_crowd_n": crowd["scans"], "rc_other_n": other["scans"], "rc_crowd_oi_v2": f"{mc['v2']['MAE OI']:.1f}", "rc_crowd_oi_ref": f"{mc['2024 recipe']['MAE OI']:.1f}",
+          **{f"rc_other_{k}_{m}": (f3 if n == "OI" else f2)(mo[name][f"MAE {n}"]) for m, name in (("v2", "v2"), ("ref", "2024 recipe"), ("zero", "zero counter"), ("old", "previous model"))
+             for n, k in (("ST", "st"), ("OI", "oi"))},
+          "rc_other_bias_oi_v2": f"{mo['v2']['bias OI']:+.2f}"}
+    d = h["v2 minus, other scans"]
+    v |= {"rc_d_ref_oi": ci_txt(d["2024 recipe"]["MAE OI"]), "rc_d_zero_oi": ci_txt(d["zero counter"]["MAE OI"]), "rc_d_ref_st": ci_txt(d["2024 recipe"]["MAE ST"])}
+    p = h["presence"]
+    v |= {f"rc_ho_alarm_{m}": pc(p[name]["empty traps with any detection"][0]) for m, name in (("v2", "v2"), ("ref", "2024 recipe"), ("old", "previous model"))}
+    v |= {"rc_ho_alarm_v2_ci": f"{pc(p['v2']['empty traps with any detection'][1])[:-1]} to {pc(p['v2']['empty traps with any detection'][2])}"}
+    c = rc["cross-validation presence"]
+    v |= {"rc_cv_empty": c["empty"], "rc_cv_smart_empty": c["empty smart-trap frames"], "rc_cv_other_empty": c["empty"] - c["empty smart-trap frames"]}
+    for m, name in (("v2", "v2"), ("ref", "2024 recipe")):
+        x = c["models"][name]
+        v |= {f"rc_cv_{k}_{m}": pc(x[key][0]) for k, key in (("sens_st", "sensitivity ST"), ("sens_oi", "sensitivity OI"), ("spec_st", "specificity ST"),
+                                                                ("spec_oi", "specificity OI"), ("alarm", "empty traps with any detection"),
+                                                                ("alarm_nosmart", "same, smart-trap frames left out"))}
+    x = rc["Dho et al."]
+    t, r, curve = x["thresholds"], x["reserved"], x["open part, both species at one threshold"]
+    rel, lo = curve[f"{t['released']['ST']:.2f}"], curve["0.05"]
+    rel_oi = curve[f"{t['released']['OI']:.2f}"]
+    f1s = [c[f"F1 {n}"] for c in curve.values() for n in ("ST", "OI")]
+    v |= {"rc_ext_thr_st": f2(t["tuned on the open part"]["ST"]), "rc_ext_thr_oi": f2(t["tuned on the open part"]["OI"]),
+          "rc_ext_res_rel": f3(r["released"]["MAE macro"][0]), "rc_ext_res_tun": f3(r["tuned on the open part"]["MAE macro"][0]),
+          "rc_ext_res_diff": ci_txt(r["tuned minus released"]["MAE macro"]),
+          "rc_ext_res_rec_st": f"{f2(r['released']['recall ST'][0])} to {f2(r['tuned on the open part']['recall ST'][0])}",
+          "rc_ext_res_prec_st": f"{f2(r['released']['precision ST'][0])} to {f2(r['tuned on the open part']['precision ST'][0])}",
+          "rc_curve_rec_st": f"{f2(rel['recall ST'])} to {f2(lo['recall ST'])}", "rc_curve_prec_st": f"{f2(rel['precision ST'])} to {f2(lo['precision ST'])}",
+          "rc_curve_rec_oi": f"{f2(rel_oi['recall OI'])} to {f2(lo['recall OI'])}", "rc_curve_prec_oi": f"{f2(rel_oi['precision OI'])} to {f2(lo['precision OI'])}",
+          "rc_curve_f1": f"{f2(min(f1s))} to {f2(max(f1s))}"}
+    t23 = rc["hold-out, thresholds from the 2023 images only"]
+    v |= {"rc_t23_max": f2(max(abs(m["2023 images only"][f"MAE {n}"] - m["of record"][f"MAE {n}"]) for name, m in t23.items() if name != "v2" for n in ("ST", "OI")))}
+    a, b = rc["grouping audit"]["Checola et al."], rc["grouping audit"]["Dho et al."]
+    v |= {"rc_groups": a["groups"], "rc_multi": a["groups with more than one image"], "rc_multi_images": a["images in them"], "rc_smart": a["smart-trap frames"],
+          "rc_smart_weeks": a["smart-trap weeks"], "rc_smart_labelled": a["smart-trap frames with ST or OI"], "rc_ext_coded": b["images with a trap number"],
+          "rc_ext_codes": b["trap numbers"], "rc_ext_codes_multi": len(b["trap numbers on more than one capture day"]) + len(b["trap numbers in both open and reserved parts"]),
+          "rc_ext_trainval": len(b["trap numbers in both training and validation"]),
+          "rc_ext_shared_days": len(b["reserved capture days also in the open part"])}
     return v
+
+
+def table_thresholds(fu: Path) -> str:
+    """Hold-out operating numbers at the thresholds of record and at thresholds chosen on the 2023 images only (review_checks.py)."""
+    t23 = json.loads((fu / "review_checks.json").read_text())["hold-out, thresholds from the 2023 images only"]
+    names = {"2024 recipe": "YOLOv8s, whole image (2024 recipe)", "YOLO26s, whole image": "YOLO26s, whole image", "v2": "**YOLO26s, tiles (PEST PATROL v2)**",
+             "YOLO26l": "YOLO26l, tiles", "distilled": "YOLO26s, tiles, distilled"}
+    lines = ["| Model | Thresholds of record ST / OI | Count error ST / OI | Thresholds from 2023 images ST / OI | Count error ST / OI |", sep(30, 14, 14, 14, 14)]
+    for key, label in names.items():
+        r, n = t23[key]["of record"], t23[key]["2023 images only"]
+        lines.append(f"| {label} | {f2(r['thresholds ST'])} / {f2(r['thresholds OI'])} | {f2(r['MAE ST'])} / {f2(r['MAE OI'])} | "
+                     f"{f2(n['thresholds ST'])} / {f2(n['thresholds OI'])} | {f2(n['MAE ST'])} / {f2(n['MAE OI'])} |")
+    return "\n".join(lines) + "\n"
 
 
 def table_external(fu: Path) -> str:
@@ -334,6 +399,7 @@ def main() -> None:
         "dc_tile_txt": ci_txt(corr[f"{NEW} - {B26}"]["mAP50_95"]),
         "dc_b26_txt": ci_txt(corr[f"{B26} - {REF}"]["mAP50_95"]),
         "dc_big_txt": ci_txt(corr[f"{BIG} - {NEW}"]["mAP50_95"]), "dc_kd_txt": ci_txt(corr[f"{KD} - {NEW}"]["mAP50_95"]),
+        "dc_big_hi": f"{corr[f'{BIG} - {NEW}']['mAP50_95'][2]:+.3f}", "dc_kd_hi": f"{corr[f'{KD} - {NEW}']['mAP50_95'][2]:+.3f}",
         "tile_folds_positive": sum(x > 0 for x in corr[f"{NEW} - {B26}"]["mAP50_95_per_fold"]),
         "tile_folds": len(corr[f"{NEW} - {B26}"]["folds"]),
         "ratio_test_train": f"{corr[f'{NEW} - {REF}']['test_train_ratio']:.2f}",
@@ -342,7 +408,7 @@ def main() -> None:
         "t23_f1_oi": f3(t23["holdout"]["OI_F1"]), "t23_mae_oi": f2(t23["holdout"]["OI_count_MAE"]),
         "t23_f1_st": f3(t23["holdout"]["ST_F1"]), "t23_mae_st": f2(t23["holdout"]["ST_count_MAE"]),
         "t23_fp_st": f2(t23["holdout"]["ST_FP_per_empty_image"]), "t23_fp_oi": f2(t23["holdout"]["OI_FP_per_empty_image"]),
-        "ho_ref_fp_oi": f2(hr["OI_FP_per_empty_image"]),
+        "ho_ref_fp_oi": f2(hr["OI_FP_per_empty_image"]), "ho_ref_mae_st": f2(hr["ST_count_MAE"]), "ho_ref_mae_oi": f2(hr["OI_count_MAE"]),
         "d_map_txt": ci_txt(p[f"{NEW} - {REF}"]["mAP50_95"]), "d_map50_txt": ci_txt(p[f"{NEW} - {REF}"]["mAP50"]),
         "d_big_txt": ci_txt(p[f"{BIG} - {NEW}"]["mAP50_95"]), "d_kd_txt": ci_txt(p[f"{KD} - {NEW}"]["mAP50_95"]),
         "d_b26_txt": ci_txt(p[f"{B26} - {REF}"]["mAP50_95"]),
@@ -382,6 +448,7 @@ def main() -> None:
     (tables / "holdout.md").write_text(table_holdout(s))
     (tables / "external.md").write_text(table_external(args.followup))
     (tables / "alternatives.md").write_text(table_alternatives(args.followup))
+    (tables / "thresholds.md").write_text(table_thresholds(args.followup))
     print(yaml.safe_dump(v, sort_keys=True, allow_unicode=True))
 
 

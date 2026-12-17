@@ -20,7 +20,7 @@ replaced by `<SCRATCH>`, `<NFS>` and `<gpu-node>`. The code hashes match the scr
 before `train()` gained its `split` argument (default `"holdout"`, the same behaviour), added for the CV.
 
 The protocols and decision rules were committed in the analysis record before the data they judge were seen: external test before any image was scored
-(2026-12-15), screen rule (2026-12-15) and CV rule (2026-12-16) before any run finished. `turin_errors.py`, `screen_checks.py`, `mae_power.py` and `ruler.py` are
+(2026-12-15), screen rule (2026-12-15) and CV rule (2026-12-16) before any of their runs was submitted. `turin_errors.py`, `screen_checks.py`, `mae_power.py`, `ruler.py` and `review_checks.py` (added after the manuscript review) are
 exploratory.
 
 Scores (from the repository root; `--data` is the folder of the 615 images of Checola et al.):
@@ -34,4 +34,5 @@ uv run --extra analysis python scripts/followup/cv_score.py --data <data>
 uv run --extra analysis python scripts/followup/rescore.py --data <data>
 uv run --extra analysis python scripts/followup/mae_power.py --data <data>
 uv run --extra analysis python scripts/followup/ruler.py --data <data>
+uv run --extra analysis python scripts/followup/review_checks.py --data <data> --turin <grouped_plit_subset>
 ```

@@ -39,7 +39,9 @@ d_map50_txt: +0.052 (95% CI +0.031 to +0.073)
 d_map_abs: 0.064 (approximate 95% CI 0.036 to 0.091)
 d_map_txt: +0.064 (95% CI +0.045 to +0.083)
 dc_b26_txt: -0.002 (95% CI -0.025 to +0.020)
+dc_big_hi: '+0.018'
 dc_big_txt: +0.004 (95% CI -0.009 to +0.018)
+dc_kd_hi: '+0.024'
 dc_kd_txt: +0.005 (95% CI -0.015 to +0.024)
 dc_map_txt: +0.064 (95% CI +0.036 to +0.091)
 dc_tile_txt: +0.056 (95% CI +0.022 to +0.089)
@@ -108,6 +110,8 @@ ho_old_mae_st: '2.07'
 ho_old_map: '0.340'
 ho_old_map50: '0.595'
 ho_ref_fp_oi: '0.14'
+ho_ref_mae_oi: '1.56'
+ho_ref_mae_st: '0.90'
 ho_ref_map: '0.404'
 ho_ref_map50: '0.632'
 ho_sparse_f1_oi: '0.553'
@@ -148,6 +152,65 @@ px_photo_3072: 189
 px_scan_1280: 34
 px_scan_3072: 82
 ratio_test_train: '0.11'
+rc_crowd_n: 4
+rc_crowd_oi_ref: '71.2'
+rc_crowd_oi_v2: '20.2'
+rc_curve_f1: 0.56 to 0.63
+rc_curve_prec_oi: 0.67 to 0.48
+rc_curve_prec_st: 0.85 to 0.61
+rc_curve_rec_oi: 0.51 to 0.67
+rc_curve_rec_st: 0.42 to 0.63
+rc_cv_alarm_nosmart_ref: 21%
+rc_cv_alarm_nosmart_v2: 12%
+rc_cv_alarm_ref: 14%
+rc_cv_alarm_v2: 8%
+rc_cv_empty: 150
+rc_cv_other_empty: 100
+rc_cv_sens_oi_ref: 92%
+rc_cv_sens_oi_v2: 95%
+rc_cv_sens_st_ref: 94%
+rc_cv_sens_st_v2: 97%
+rc_cv_smart_empty: 50
+rc_cv_spec_oi_ref: 94%
+rc_cv_spec_oi_v2: 95%
+rc_cv_spec_st_ref: 90%
+rc_cv_spec_st_v2: 95%
+rc_d_ref_oi: +0.004 (95% CI -0.116 to +0.123)
+rc_d_ref_st: -0.416 (95% CI -0.642 to -0.231)
+rc_d_zero_oi: +0.022 (95% CI -0.185 to +0.191)
+rc_ext_coded: 121
+rc_ext_codes: 46
+rc_ext_codes_multi: 0
+rc_ext_res_diff: +0.065 (95% CI -0.011 to +0.167)
+rc_ext_res_prec_st: 0.86 to 0.60
+rc_ext_res_rec_st: 0.53 to 0.67
+rc_ext_res_rel: '0.522'
+rc_ext_res_tun: '0.586'
+rc_ext_shared_days: 2
+rc_ext_thr_oi: '0.35'
+rc_ext_thr_st: '0.10'
+rc_ext_trainval: 8
+rc_groups: 553
+rc_ho_alarm_old: 82%
+rc_ho_alarm_ref: 47%
+rc_ho_alarm_v2: 31%
+rc_ho_alarm_v2_ci: 18 to 44%
+rc_multi: 12
+rc_multi_images: 74
+rc_other_bias_oi_v2: '+0.14'
+rc_other_n: 226
+rc_other_oi_old: '1.018'
+rc_other_oi_ref: '0.323'
+rc_other_oi_v2: '0.327'
+rc_other_oi_zero: '0.305'
+rc_other_st_old: '2.06'
+rc_other_st_ref: '0.89'
+rc_other_st_v2: '0.47'
+rc_other_st_zero: '1.50'
+rc_smart: 50
+rc_smart_labelled: 0
+rc_smart_weeks: 4
+rc_t23_max: '0.07'
 ref_map: '0.620'
 ref_map50: '0.906'
 ref_map50_sd: '0.045'
@@ -224,6 +287,7 @@ xf_big_f1_oi: '0.913'
 xf_big_f1_st: '0.929'
 xf_big_fp_oi: '0.05'
 xf_big_fp_st: '0.16'
+xf_big_lo: 13%
 xf_big_mae: '0.236'
 xf_big_mae_oi: '0.24'
 xf_big_mae_st: '0.23'
@@ -232,6 +296,7 @@ xf_kd_f1_oi: '0.905'
 xf_kd_f1_st: '0.930'
 xf_kd_fp_oi: '0.05'
 xf_kd_fp_st: '0.13'
+xf_kd_lo: 9%
 xf_kd_mae: '0.239'
 xf_kd_mae_oi: '0.26'
 xf_kd_mae_st: '0.22'
@@ -243,7 +308,6 @@ xf_new_mae: '0.233'
 xf_new_mae_oi: '0.26'
 xf_new_mae_st: '0.21'
 xf_ref_change: +54.2% (95% CI +29.9% to +84.4%)
-xf_ref_change_s: 54.2%
 xf_ref_f1_oi: '0.849'
 xf_ref_f1_st: '0.882'
 xf_ref_fp_oi: '0.07'
@@ -251,5 +315,6 @@ xf_ref_fp_st: '0.23'
 xf_ref_mae: '0.359'
 xf_ref_mae_oi: '0.34'
 xf_ref_mae_st: '0.38'
+xf_ref_reduction_s: 35%
 xf_thr_oi: 0.30 to 0.55
 xf_thr_st: 0.50 to 0.60
