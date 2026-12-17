@@ -12,7 +12,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25201167
     description: "Version 2.0.0 on Zenodo"
-abstract: "PEST PATROL v2 detects and counts Scaphoideus titanus and Orientus ishidae, the leafhopper vectors of Flavescence dorée, on yellow sticky trap images. It is a YOLO26s detector applied to overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024). The release contains the weights (PyTorch and ONNX), a standalone ONNX inference module, the stored evaluation results, the preprint sources and a one-page browser app."
+abstract: "PEST PATROL v2 detects and counts Scaphoideus titanus and Orientus ishidae, the leafhopper vectors of Flavescence dorée, on yellow sticky trap images. It is a YOLO26s detector applied to overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024). The release contains the weights (PyTorch and ONNX), a standalone ONNX inference module, the stored evaluation results, the manuscript sources and a one-page browser app."
 license: AGPL-3.0-only
 repository-code: "https://github.com/sonegop/pestpatrol-v2"
 authors:
@@ -27,7 +27,7 @@ keywords:
   - yellow sticky traps
   - object detection
   - YOLO26
-# preferred-citation: add the bioRxiv preprint once it has a DOI
+# preferred-citation: add the paper once it has a DOI
 references:
   - type: article
     title: "A novel dataset and deep learning object detection benchmark for grapevine pest surveillance"

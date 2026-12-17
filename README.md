@@ -63,7 +63,7 @@ Details, metrics and limits are in [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Reproducing the paper
 
-`results/` holds the stored predictions of every evaluated model (49 runs), the summaries and the run manifests (cluster paths redacted). With the dataset from Zenodo ([10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757)) every number, table and figure of the preprint is regenerated without retraining:
+`results/` holds the stored predictions of every evaluated model (49 runs), the summaries and the run manifests (cluster paths redacted). With the dataset from Zenodo ([10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757)) every number, table and figure of the manuscript is regenerated without retraining:
 
 ```bash
 uv sync --extra analysis
@@ -103,9 +103,9 @@ uv run pytest -q    # tests/test_distill.py needs the train extra
 
 ## Authorship
 
-The code was written primarily by Claude (Anthropic), which also drafted the preprint; Codex (OpenAI) reviewed the preprint and the release. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A detailed description of the project and methods will be available in the associated preprint:
+The code was written primarily by Claude (Anthropic), which also drafted the manuscript in `paper/`; Codex (OpenAI) reviewed the manuscript and the release. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A paper describing the methods and evaluation is in preparation. Until it appears, please cite the software:
 
-Sonego, P. Tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps with PEST PATROL v2 (2026). Preprint forthcoming on *bioRxiv*.
+Sonego, P. pestpatrol-v2: tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps (version 2.0.0, 2026). Zenodo. doi:[10.5281/zenodo.25201167](https://doi.org/10.5281/zenodo.25201167).
 
 The software and weights are archived on Zenodo: doi:[10.5281/zenodo.25201166](https://doi.org/10.5281/zenodo.25201166) (all versions); version 2.0.0 is doi:[10.5281/zenodo.25201167](https://doi.org/10.5281/zenodo.25201167).
 
