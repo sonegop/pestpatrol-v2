@@ -63,11 +63,15 @@ Details, metrics and limits are in [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Reproducing the paper
 
-`results/` holds the stored predictions of every evaluated model (49 runs), the summaries and the run manifests (cluster paths redacted). With the dataset from Zenodo ([10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757)) every number, table and figure of the manuscript is regenerated without retraining:
+`results/` holds the stored predictions of every evaluated model (49 runs), the summaries and the run manifests (cluster paths redacted); `results/followup/` adds the follow-up runs and the external test (see its README). With the dataset from Zenodo ([10.5281/zenodo.11441757](https://doi.org/10.5281/zenodo.11441757)) and the subset of Dho et al. ([10.5281/zenodo.20553173](https://doi.org/10.5281/zenodo.20553173)) every number, table and figure of the manuscript is regenerated without retraining:
 
 ```bash
 uv sync --extra analysis
 DATA=/path/to/InsectDetection/data   # images/ and labels/
+TURIN=/path/to/grouped_plit_subset   # Dho et al. (2026), extracted grouped_split_subset.zip
+for s in "turin_test.py score --turin $TURIN" "turin_errors.py --turin $TURIN" "screen_score.py --data $DATA --turin $TURIN" \
+         "screen_checks.py --data $DATA" "cv_score.py --data $DATA" "cv_models.py --data $DATA" "rescore.py --data $DATA" \
+         "mae_power.py --data $DATA" "ruler.py --data $DATA"; do uv run python scripts/followup/$s; done
 uv run python scripts/paper_sensitivity.py --runs results/runs --data $DATA --folds configs/folds.csv \
     --summary results/summary/summary.json --out results/summary/sensitivity.json
 uv run python scripts/paper_numbers.py --summary results/summary/summary.json \
@@ -77,10 +81,12 @@ uv run python scripts/paper_numbers.py --summary results/summary/summary.json \
 uv run python scripts/paper_figure.py --data $DATA --image 20240318_143822_0080.jpg \
     --pred results/runs/D_26s_tile3072/holdout/predictions.json --summary results/summary/summary.json \
     --sensitivity results/summary/sensitivity.json --out paper/figures/fig1.pdf
+uv run python scripts/paper_figure2.py --turin $TURIN --out paper/figures/fig2.pdf
+uv run python scripts/paper_figure3.py --out paper/figures/fig3.pdf
 quarto render paper/pestpatrol_v2.qmd
 ```
 
-`paper_figure.py` writes both `fig1.pdf` (used by the PDF) and `fig1.png` (used by the DOCX).
+The figure scripts write both a PDF (used by the PDF) and a PNG (used by the DOCX).
 
 ## Training
 

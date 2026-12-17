@@ -1,0 +1,54 @@
+{
+ "recipe": "turns",
+ "seed": 42,
+ "split": "f4",
+ "settings": {
+  "flipud": 0.5,
+  "transpose": 0.5,
+  "turin": false
+ },
+ "smoke": false,
+ "n_test_images": 55,
+ "train_kwargs": {
+  "epochs": 60,
+  "batch": 16,
+  "imgsz": 1024,
+  "close_mosaic": 5,
+  "warmup_epochs": 3.0,
+  "workers": 4,
+  "cache": false,
+  "optimizer": "auto",
+  "flipud": 0.5,
+  "seed": 42
+ },
+ "own_tiles": 5648,
+ "turin_tiles": 0,
+ "train_seconds": 4378,
+ "last_pt": "<SCRATCH>/model_v2/cv_v3/turns_s42/f4/train/weights/last.pt",
+ "last_pt_sha256": "db140697e0c39b35c34874a62dcc004e74a9d939d1bc508fed9481ec72a5fc14",
+ "folds_csv_sha256": "d7123a0d422ab5e88e2dde2ddd126b0bf045c8cbbb566a7c9fc561d646730947",
+ "code_sha256": {
+  "cv_train.py": "9533d8f8d227c36a22720187b5d2eb941cbf0f2b4d00b0b0a3123f87bbac8528",
+  "screen_train.py": "a8b230dc4d799369cf32859c0fd3d40cf86acd0c02eb01050d9560537b202f30",
+  "train_run.py": "6d1160f10d92c5a6e1c8bcbfdde2fa85251b50982cdb3235ae842e5a5a53c59c",
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dataset.py": "99e86ab768bd7ff1e4f0376bb0082ad0800d2415d5614577640e095450e92395",
+  "distill.py": "18fed429bd5cad5adef39b68a8bffb80117d0a766be2c07ac9473a8188e79302",
+  "folds.py": "8e63b8995cdd2372d40d0983376e229d0b7293e6046ecf40f7c6efb1aaa1094f",
+  "groups.py": "dbbf2bd2f12b5cdb155739b2591da1e48970a96d0c51024ff9fcea9aadbefdb4",
+  "metrics.py": "1ce1f6f80b13683eef4f80aeaf658a74e4666f3dd50b028dbecc8a715396a91d",
+  "predict.py": "e23eeb927535937702144c80b06fcdbc67d1d907986aea2c8d3ecd15db9ca4d3",
+  "tiling.py": "334b1f9e4c116166b3c6d5d6f3cb0ef95f03f105de04c12ba6110cddd2612334"
+ },
+ "versions": {
+  "torch": "2.4.1+cu124",
+  "ultralytics": "8.4.19",
+  "gpu": "NVIDIA L40"
+ },
+ "slurm": {
+  "SLURM_JOB_ID": "774086",
+  "SLURM_ARRAY_JOB_ID": "773993",
+  "SLURM_ARRAY_TASK_ID": "10",
+  "SLURMD_NODENAME": "<gpu-node>"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "CV out-of-fold": {
+  "macro MAE": {
+   "D": 0.22,
+   "E": 0.232,
+   "G": 0.236
+  },
+  "E vs D, relative change": [
+   0.052,
+   -0.077,
+   0.205
+  ],
+  "G vs D, relative change": [
+   0.07,
+   -0.032,
+   0.191
+  ]
+ },
+ "hold-out": {
+  "macro MAE": {
+   "D": 0.567,
+   "E": 0.637,
+   "G": 0.561
+  },
+  "E vs D, relative change": [
+   0.123,
+   -0.151,
+   0.435
+  ],
+  "G vs D, relative change": [
+   -0.011,
+   -0.162,
+   0.166
+  ]
+ }
+}

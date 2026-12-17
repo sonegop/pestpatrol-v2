@@ -1,0 +1,584 @@
+{
+ "labels": {
+  "original": {
+   "ST": 1329,
+   "OI": 1506
+  },
+  "corrected, undecided left out": {
+   "ST": 1358,
+   "OI": 1524
+  },
+  "corrected, undecided counted": {
+   "ST": 1374,
+   "OI": 1558
+  }
+ },
+ "labels on hold-out": {
+  "original": {
+   "ST": 340,
+   "OI": 493
+  },
+  "corrected, undecided left out": {
+   "ST": 344,
+   "OI": 497
+  },
+  "corrected, undecided counted": {
+   "ST": 351,
+   "OI": 500
+  }
+ },
+ "CV | original": {
+  "A 2024 recipe": {
+   "MAE ST": 0.359,
+   "MAE OI": 0.33,
+   "MAE macro": 0.345,
+   "F1 ST": 0.886,
+   "F1 OI": 0.851,
+   "bias ST": -0.041,
+   "bias OI": -0.115,
+   "false per empty image": [
+    0.21,
+    0.06
+   ],
+   "mAP50": 0.901,
+   "macro MAE vs v2": [
+    0.565,
+    0.345,
+    0.834
+   ]
+  },
+  "D v2": {
+   "MAE ST": 0.197,
+   "MAE OI": 0.244,
+   "MAE macro": 0.22,
+   "F1 ST": 0.938,
+   "F1 OI": 0.906,
+   "bias ST": -0.028,
+   "bias OI": -0.013,
+   "false per empty image": [
+    0.07,
+    0.03
+   ],
+   "mAP50": 0.958
+  },
+  "E YOLO26l": {
+   "MAE ST": 0.226,
+   "MAE OI": 0.237,
+   "MAE macro": 0.232,
+   "F1 ST": 0.93,
+   "F1 OI": 0.913,
+   "bias ST": 0.011,
+   "bias OI": -0.016,
+   "false per empty image": [
+    0.16,
+    0.05
+   ],
+   "mAP50": 0.956,
+   "macro MAE vs v2": [
+    0.052,
+    -0.077,
+    0.205
+   ]
+  },
+  "G distilled": {
+   "MAE ST": 0.211,
+   "MAE OI": 0.26,
+   "MAE macro": 0.236,
+   "F1 ST": 0.932,
+   "F1 OI": 0.905,
+   "bias ST": 0.052,
+   "bias OI": 0.003,
+   "false per empty image": [
+    0.11,
+    0.05
+   ],
+   "mAP50": 0.955,
+   "macro MAE vs v2": [
+    0.07,
+    -0.032,
+    0.191
+   ]
+  },
+  "D v2, count-based thresholds": {
+   "MAE ST": 0.203,
+   "MAE OI": 0.244,
+   "MAE macro": 0.224,
+   "macro MAE vs v2": [
+    0.015,
+    0.003,
+    0.031
+   ],
+   "thresholds ST, OI": [
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.6,
+     0.55
+    ]
+   ]
+  }
+ },
+ "CV | corrected, undecided left out": {
+  "A 2024 recipe": {
+   "MAE ST": 0.364,
+   "MAE OI": 0.34,
+   "MAE macro": 0.352,
+   "F1 ST": 0.889,
+   "F1 OI": 0.854,
+   "bias ST": -0.088,
+   "bias OI": -0.145,
+   "false per empty image": [
+    0.2,
+    0.06
+   ],
+   "mAP50": 0.908,
+   "macro MAE vs v2": [
+    0.678,
+    0.445,
+    0.97
+   ]
+  },
+  "D v2": {
+   "MAE ST": 0.176,
+   "MAE OI": 0.244,
+   "MAE macro": 0.21,
+   "F1 ST": 0.949,
+   "F1 OI": 0.913,
+   "bias ST": -0.075,
+   "bias OI": -0.042,
+   "false per empty image": [
+    0.06,
+    0.03
+   ],
+   "mAP50": 0.965
+  },
+  "E YOLO26l": {
+   "MAE ST": 0.208,
+   "MAE OI": 0.241,
+   "MAE macro": 0.224,
+   "F1 ST": 0.941,
+   "F1 OI": 0.92,
+   "bias ST": -0.036,
+   "bias OI": -0.046,
+   "false per empty image": [
+    0.15,
+    0.05
+   ],
+   "mAP50": 0.965,
+   "macro MAE vs v2": [
+    0.07,
+    -0.062,
+    0.228
+   ]
+  },
+  "G distilled": {
+   "MAE ST": 0.19,
+   "MAE OI": 0.26,
+   "MAE macro": 0.225,
+   "F1 ST": 0.943,
+   "F1 OI": 0.912,
+   "bias ST": 0.005,
+   "bias OI": -0.026,
+   "false per empty image": [
+    0.11,
+    0.05
+   ],
+   "mAP50": 0.965,
+   "macro MAE vs v2": [
+    0.074,
+    -0.034,
+    0.203
+   ]
+  },
+  "D v2, count-based thresholds": {
+   "MAE ST": 0.184,
+   "MAE OI": 0.255,
+   "MAE macro": 0.22,
+   "macro MAE vs v2": [
+    0.047,
+    0.005,
+    0.09
+   ],
+   "thresholds ST, OI": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.6,
+     0.5
+    ]
+   ]
+  }
+ },
+ "CV | corrected, undecided counted": {
+  "A 2024 recipe": {
+   "MAE ST": 0.354,
+   "MAE OI": 0.353,
+   "MAE macro": 0.354,
+   "F1 ST": 0.892,
+   "F1 OI": 0.857,
+   "bias ST": -0.114,
+   "bias OI": -0.2,
+   "false per empty image": [
+    0.06,
+    0.06
+   ],
+   "mAP50": 0.913,
+   "macro MAE vs v2": [
+    0.942,
+    0.666,
+    1.308
+   ]
+  },
+  "D v2": {
+   "MAE ST": 0.156,
+   "MAE OI": 0.208,
+   "MAE macro": 0.182,
+   "F1 ST": 0.955,
+   "F1 OI": 0.926,
+   "bias ST": -0.101,
+   "bias OI": -0.098,
+   "false per empty image": [
+    0.0,
+    0.02
+   ],
+   "mAP50": 0.97
+  },
+  "E YOLO26l": {
+   "MAE ST": 0.192,
+   "MAE OI": 0.211,
+   "MAE macro": 0.202,
+   "F1 ST": 0.947,
+   "F1 OI": 0.933,
+   "bias ST": -0.062,
+   "bias OI": -0.101,
+   "false per empty image": [
+    0.01,
+    0.04
+   ],
+   "mAP50": 0.97,
+   "macro MAE vs v2": [
+    0.107,
+    -0.047,
+    0.299
+   ]
+  },
+  "G distilled": {
+   "MAE ST": 0.171,
+   "MAE OI": 0.218,
+   "MAE macro": 0.194,
+   "F1 ST": 0.949,
+   "F1 OI": 0.925,
+   "bias ST": -0.021,
+   "bias OI": -0.081,
+   "false per empty image": [
+    0.02,
+    0.04
+   ],
+   "mAP50": 0.972,
+   "macro MAE vs v2": [
+    0.067,
+    -0.058,
+    0.222
+   ]
+  },
+  "D v2, count-based thresholds": {
+   "MAE ST": 0.164,
+   "MAE OI": 0.21,
+   "MAE macro": 0.187,
+   "macro MAE vs v2": [
+    0.027,
+    -0.031,
+    0.091
+   ],
+   "thresholds ST, OI": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.6,
+     0.5
+    ]
+   ]
+  }
+ },
+ "hold-out | original": {
+  "A 2024 recipe": {
+   "MAE ST": 0.896,
+   "MAE OI": 1.557,
+   "MAE macro": 1.226,
+   "F1 ST": 0.666,
+   "F1 OI": 0.457,
+   "bias ST": 0.557,
+   "bias OI": -1.278,
+   "false per empty image": [
+    1.1,
+    0.14
+   ],
+   "mAP50": 0.632,
+   "macro MAE vs v2": [
+    1.161,
+    0.531,
+    1.74
+   ]
+  },
+  "D v2": {
+   "MAE ST": 0.461,
+   "MAE OI": 0.674,
+   "MAE macro": 0.567,
+   "F1 ST": 0.818,
+   "F1 OI": 0.8,
+   "bias ST": 0.0,
+   "bias OI": -0.213,
+   "false per empty image": [
+    0.33,
+    0.29
+   ],
+   "mAP50": 0.856
+  },
+  "E YOLO26l": {
+   "MAE ST": 0.7,
+   "MAE OI": 0.574,
+   "MAE macro": 0.637,
+   "F1 ST": 0.762,
+   "F1 OI": 0.812,
+   "bias ST": 0.422,
+   "bias OI": -0.391,
+   "false per empty image": [
+    1.08,
+    0.16
+   ],
+   "mAP50": 0.854,
+   "macro MAE vs v2": [
+    0.123,
+    -0.151,
+    0.435
+   ]
+  },
+  "G distilled": {
+   "MAE ST": 0.578,
+   "MAE OI": 0.543,
+   "MAE macro": 0.561,
+   "F1 ST": 0.794,
+   "F1 OI": 0.828,
+   "bias ST": 0.274,
+   "bias OI": -0.222,
+   "false per empty image": [
+    0.71,
+    0.24
+   ],
+   "mAP50": 0.877,
+   "macro MAE vs v2": [
+    -0.011,
+    -0.162,
+    0.166
+   ]
+  },
+  "D v2, count-based thresholds": {
+   "MAE ST": 0.461,
+   "MAE OI": 0.674,
+   "MAE macro": 0.567,
+   "macro MAE vs v2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "thresholds ST, OI": [
+    [
+     0.6,
+     0.55
+    ]
+   ]
+  }
+ },
+ "hold-out | corrected, undecided left out": {
+  "A 2024 recipe": {
+   "MAE ST": 0.904,
+   "MAE OI": 1.574,
+   "MAE macro": 1.239,
+   "F1 ST": 0.667,
+   "F1 OI": 0.454,
+   "bias ST": 0.539,
+   "bias OI": -1.296,
+   "false per empty image": [
+    1.1,
+    0.14
+   ],
+   "mAP50": 0.632,
+   "macro MAE vs v2": [
+    1.119,
+    0.505,
+    1.662
+   ]
+  },
+  "D v2": {
+   "MAE ST": 0.478,
+   "MAE OI": 0.691,
+   "MAE macro": 0.585,
+   "F1 ST": 0.819,
+   "F1 OI": 0.806,
+   "bias ST": -0.017,
+   "bias OI": -0.23,
+   "false per empty image": [
+    0.33,
+    0.29
+   ],
+   "mAP50": 0.861
+  },
+  "E YOLO26l": {
+   "MAE ST": 0.7,
+   "MAE OI": 0.591,
+   "MAE macro": 0.646,
+   "F1 ST": 0.768,
+   "F1 OI": 0.816,
+   "bias ST": 0.404,
+   "bias OI": -0.409,
+   "false per empty image": [
+    1.08,
+    0.16
+   ],
+   "mAP50": 0.86,
+   "macro MAE vs v2": [
+    0.104,
+    -0.164,
+    0.406
+   ]
+  },
+  "G distilled": {
+   "MAE ST": 0.587,
+   "MAE OI": 0.561,
+   "MAE macro": 0.574,
+   "F1 ST": 0.798,
+   "F1 OI": 0.829,
+   "bias ST": 0.257,
+   "bias OI": -0.239,
+   "false per empty image": [
+    0.71,
+    0.24
+   ],
+   "mAP50": 0.88,
+   "macro MAE vs v2": [
+    -0.019,
+    -0.165,
+    0.154
+   ]
+  },
+  "D v2, count-based thresholds": {
+   "MAE ST": 0.483,
+   "MAE OI": 0.648,
+   "MAE macro": 0.565,
+   "macro MAE vs v2": [
+    -0.033,
+    -0.086,
+    0.027
+   ],
+   "thresholds ST, OI": [
+    [
+     0.55,
+     0.5
+    ]
+   ]
+  }
+ },
+ "hold-out | corrected, undecided counted": {
+  "A 2024 recipe": {
+   "MAE ST": 0.874,
+   "MAE OI": 1.578,
+   "MAE macro": 1.226,
+   "F1 ST": 0.679,
+   "F1 OI": 0.455,
+   "bias ST": 0.509,
+   "bias OI": -1.309,
+   "false per empty image": [
+    0.57,
+    0.15
+   ],
+   "mAP50": 0.638,
+   "macro MAE vs v2": [
+    1.178,
+    0.553,
+    1.723
+   ]
+  },
+  "D v2": {
+   "MAE ST": 0.439,
+   "MAE OI": 0.687,
+   "MAE macro": 0.563,
+   "F1 ST": 0.828,
+   "F1 OI": 0.807,
+   "bias ST": -0.048,
+   "bias OI": -0.243,
+   "false per empty image": [
+    0.11,
+    0.23
+   ],
+   "mAP50": 0.871
+  },
+  "E YOLO26l": {
+   "MAE ST": 0.661,
+   "MAE OI": 0.604,
+   "MAE macro": 0.633,
+   "F1 ST": 0.782,
+   "F1 OI": 0.813,
+   "bias ST": 0.374,
+   "bias OI": -0.422,
+   "false per empty image": [
+    0.19,
+    0.17
+   ],
+   "mAP50": 0.865,
+   "macro MAE vs v2": [
+    0.124,
+    -0.152,
+    0.451
+   ]
+  },
+  "G distilled": {
+   "MAE ST": 0.548,
+   "MAE OI": 0.565,
+   "MAE macro": 0.557,
+   "F1 ST": 0.812,
+   "F1 OI": 0.83,
+   "bias ST": 0.226,
+   "bias OI": -0.252,
+   "false per empty image": [
+    0.19,
+    0.23
+   ],
+   "mAP50": 0.885,
+   "macro MAE vs v2": [
+    -0.012,
+    -0.162,
+    0.172
+   ]
+  },
+  "D v2, count-based thresholds": {
+   "MAE ST": 0.443,
+   "MAE OI": 0.643,
+   "MAE macro": 0.543,
+   "macro MAE vs v2": [
+    -0.035,
+    -0.089,
+    0.028
+   ],
+   "thresholds ST, OI": [
+    [
+     0.55,
+     0.5
+    ]
+   ]
+  }
+ }
+}

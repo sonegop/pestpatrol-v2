@@ -4,6 +4,29 @@ close_mosaic: 5
 cpu_sec_median: '1.8'
 cpu_sec_p90: '4.4'
 cv_folds: 10
+cvf_change: -4.0% (95% CI -15.1% to +8.5%)
+cvf_change_corr: -2.7% (95% CI -14.8% to +10.4%)
+cvf_change_fixed: -3.3% (95% CI -13.9% to +8.3%)
+cvf_change_oi: -6.5% (95% CI -22.3% to +10.6%)
+cvf_change_s: -4.0%
+cvf_change_st: -0.8% (95% CI -15.2% to +16.2%)
+cvf_rules: 6
+cvf_rules_failed: 2
+cvf_turns_f1_oi: '0.916'
+cvf_turns_f1_st: '0.940'
+cvf_turns_fp_st: '0.090'
+cvf_turns_fp_st_max: '0.100'
+cvf_turns_mae: '0.217'
+cvf_turns_mae_seeds: 0.215 and 0.220
+cvf_turns_map50_seeds: 0.964 and 0.964
+cvf_v2_f1_oi: '0.901'
+cvf_v2_f1_st: '0.937'
+cvf_v2_fp_st: '0.080'
+cvf_v2_fp_st_max: '0.087'
+cvf_v2_mae: '0.226'
+cvf_v2_mae_seeds: 0.233 and 0.220
+cvf_v2_map50_seeds: 0.958 and 0.952
+cvf_v2_seed_rel: 6%
 d_b26: -0.002 [-0.022, +0.017]
 d_b26_txt: -0.002 (95% CI -0.022 to +0.017)
 d_big: +0.004 [-0.005, +0.013]
@@ -21,7 +44,53 @@ dc_kd_txt: +0.005 (95% CI -0.015 to +0.024)
 dc_map_txt: +0.064 (95% CI +0.036 to +0.091)
 dc_tile_txt: +0.056 (95% CI +0.022 to +0.089)
 epochs: 60
+err_oi_area: '1.55'
+err_oi_as_other: 1%
+err_oi_below: 30%
+err_oi_below_median: '0.10'
+err_oi_f1_iou01: '0.685'
+err_oi_f1_iou05: '0.579'
+err_oi_found: 51%
+err_oi_n: 839
+err_oi_unseen: 8%
+err_st_area: '1.31'
+err_st_as_other: 5%
+err_st_below: 36%
+err_st_below_median: '0.09'
+err_st_f1_iou01: '0.586'
+err_st_f1_iou05: '0.563'
+err_st_found: 42%
+err_st_n: 904
+err_st_unseen: 12%
+ext_bias_oi: '-0.26'
+ext_bias_st: '-0.50'
+ext_days: 20
+ext_empty: 122
+ext_f1_oi: '0.579'
+ext_f1_st: '0.581'
+ext_fp_oi: '0.09'
+ext_fp_st: '0.06'
+ext_images: 1052
+ext_mae: 0.518 (95% CI 0.418 to 0.677)
+ext_mae_oi: '0.46'
+ext_mae_st: '0.58'
+ext_mae_v: '0.518'
+ext_map: '0.236'
+ext_map50: '0.604'
+ext_native_change: 0.027 (95% CI 0.000 to 0.070)
+ext_oi: 1056
+ext_open: 867
+ext_prec_oi: '0.68'
+ext_prec_st: '0.85'
+ext_rec_oi: '0.51'
+ext_rec_st: '0.44'
+ext_reserved: 185
+ext_sec: '2.5'
+ext_st: 1093
+ext_zero: '1.021'
 gpu: NVIDIA L40
+ho_big_change: +12.3% (95% CI -15.6% to +43.9%)
+ho_kd_change: -1.1% (95% CI -16.2% to +16.8%)
 ho_new_f1_oi: '0.800'
 ho_new_f1_st: '0.818'
 ho_new_fp_oi: '0.29'
@@ -39,6 +108,8 @@ ho_old_map50: '0.595'
 ho_ref_fp_oi: '0.14'
 ho_ref_map: '0.404'
 ho_ref_map50: '0.632'
+ho_sparse_f1_oi: '0.553'
+ho_sparse_oi: 69
 holdout_empty: 49
 holdout_oi: 493
 holdout_st: 340
@@ -81,6 +152,45 @@ ref_map50_sd: '0.045'
 ref_map_sd: '0.044'
 ref_thr_oi: '0.55'
 ref_thr_st: '0.50'
+rs_added_oi: 18
+rs_added_st: 29
+rs_ho_mae: '0.567'
+rs_ho_mae_corr: '0.585'
+rv_add: 101
+rv_n: 109
+rv_remove: 2
+rv_species: 6
+rv_unsure: 53
+sc_dense: 4
+sc_dense_oi: 424
+sc_dho_tiles: 2175
+sc_gain_share: 66%
+sc_hold_oi: 493
+sc_own_tiles: 4125
+sc_sparse_n: 226
+sc_tt_change: -26.7% (95% CI -41.1% to -6.5%)
+sc_tt_close_mosaic: 3
+sc_tt_epochs: 39
+sc_tt_mae: '0.404'
+sc_tt_mae_seeds: 0.422, 0.378 and 0.411
+sc_tt_vs_turns: +0.7% (95% CI -18.9% to +25.0%)
+sc_tt_vs_turns_st: +12.5% (95% CI -13.6% to +36.4%)
+sc_tt_warmup: 1.96
+sc_turns_change: -27.2% (95% CI -39.4% to -11.9%)
+sc_turns_change_s: -27.2%
+sc_turns_change_sparse: -14.3% (95% CI -26.7% to +1.4%)
+sc_turns_mae: '0.401'
+sc_turns_mae_seeds: 0.407, 0.370 and 0.426
+sc_v2_mae: '0.551'
+sc_v2_mae_seeds: 0.567, 0.539 and 0.546
+sc_warmup: 3.0
+scd_days: 6
+scd_tt_mae: '0.201'
+scd_tt_minus_turns: -0.310 (95% CI -0.399 to -0.224)
+scd_turns_mae: '0.511'
+scd_turns_minus_v2: -0.083 (95% CI -0.129 to -0.058)
+scd_v2_mae: '0.594'
+scd_zero: '1.097'
 seed: 42
 src_field: 18
 src_lab_IMG: 127
@@ -104,3 +214,37 @@ tile_folds_positive: 3
 torch: 2.4.1+cu124
 train_hours: '1.7'
 ultralytics: 8.4.19
+xf_big_change: +1.4% (95% CI -13.0% to +18.1%)
+xf_big_f1_oi: '0.913'
+xf_big_f1_st: '0.929'
+xf_big_fp_oi: '0.05'
+xf_big_fp_st: '0.16'
+xf_big_mae: '0.236'
+xf_big_mae_oi: '0.24'
+xf_big_mae_st: '0.23'
+xf_kd_change: +2.8% (95% CI -9.1% to +16.8%)
+xf_kd_f1_oi: '0.905'
+xf_kd_f1_st: '0.930'
+xf_kd_fp_oi: '0.05'
+xf_kd_fp_st: '0.13'
+xf_kd_mae: '0.239'
+xf_kd_mae_oi: '0.26'
+xf_kd_mae_st: '0.22'
+xf_new_f1_oi: '0.900'
+xf_new_f1_st: '0.935'
+xf_new_fp_oi: '0.06'
+xf_new_fp_st: '0.07'
+xf_new_mae: '0.233'
+xf_new_mae_oi: '0.26'
+xf_new_mae_st: '0.21'
+xf_ref_change: +54.2% (95% CI +29.9% to +84.4%)
+xf_ref_change_s: 54.2%
+xf_ref_f1_oi: '0.849'
+xf_ref_f1_st: '0.882'
+xf_ref_fp_oi: '0.07'
+xf_ref_fp_st: '0.23'
+xf_ref_mae: '0.359'
+xf_ref_mae_oi: '0.34'
+xf_ref_mae_st: '0.38'
+xf_thr_oi: 0.30 to 0.55
+xf_thr_st: 0.50 to 0.60

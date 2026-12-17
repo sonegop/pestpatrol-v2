@@ -1,0 +1,301 @@
+{
+ "images": 615,
+ "empty traps": 150,
+ "models": {
+  "2024 recipe": {
+   "MAE macro": 0.359,
+   "MAE ST": 0.379,
+   "F1 ST": 0.882,
+   "bias ST": -0.041,
+   "false ST per empty trap": 0.233,
+   "MAE OI": 0.338,
+   "F1 OI": 0.849,
+   "bias OI": -0.088,
+   "false OI per empty trap": 0.073,
+   "thresholds ST, OI by fold": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.5,
+     0.45
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.55,
+     0.55
+    ]
+   ]
+  },
+  "v2": {
+   "MAE macro": 0.233,
+   "MAE ST": 0.208,
+   "F1 ST": 0.935,
+   "bias ST": -0.01,
+   "false ST per empty trap": 0.073,
+   "MAE OI": 0.257,
+   "F1 OI": 0.9,
+   "bias OI": 0.036,
+   "false OI per empty trap": 0.06,
+   "thresholds ST, OI by fold": [
+    [
+     0.6,
+     0.55
+    ],
+    [
+     0.6,
+     0.5
+    ],
+    [
+     0.6,
+     0.5
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.6,
+     0.55
+    ],
+    [
+     0.5,
+     0.3
+    ],
+    [
+     0.6,
+     0.55
+    ],
+    [
+     0.6,
+     0.35
+    ],
+    [
+     0.5,
+     0.3
+    ]
+   ]
+  },
+  "YOLO26l": {
+   "MAE macro": 0.236,
+   "MAE ST": 0.234,
+   "F1 ST": 0.929,
+   "bias ST": 0.02,
+   "false ST per empty trap": 0.16,
+   "MAE OI": 0.237,
+   "F1 OI": 0.913,
+   "bias OI": -0.016,
+   "false OI per empty trap": 0.053,
+   "thresholds ST, OI by fold": [
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.35,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.35,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.35,
+     0.55
+    ]
+   ]
+  },
+  "distilled": {
+   "MAE macro": 0.239,
+   "MAE ST": 0.218,
+   "F1 ST": 0.93,
+   "bias ST": 0.075,
+   "false ST per empty trap": 0.127,
+   "MAE OI": 0.26,
+   "F1 OI": 0.905,
+   "bias OI": 0.003,
+   "false OI per empty trap": 0.053,
+   "thresholds ST, OI by fold": [
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.3,
+     0.4
+    ]
+   ]
+  }
+ },
+ "relative change of the macro count error against v2": {
+  "2024 recipe": [
+   0.542,
+   0.299,
+   0.844
+  ],
+  "YOLO26l": [
+   0.014,
+   -0.13,
+   0.181
+  ],
+  "distilled": [
+   0.028,
+   -0.091,
+   0.168
+  ]
+ },
+ "hold-out, thresholds of record": {
+  "images": 230,
+  "models": {
+   "2024 recipe": {
+    "MAE macro": 1.226,
+    "MAE ST": 0.896,
+    "F1 ST": 0.666,
+    "bias ST": 0.557,
+    "false ST per empty trap": 1.102,
+    "MAE OI": 1.557,
+    "F1 OI": 0.457,
+    "bias OI": -1.278,
+    "false OI per empty trap": 0.143
+   },
+   "v2": {
+    "MAE macro": 0.567,
+    "MAE ST": 0.461,
+    "F1 ST": 0.818,
+    "bias ST": 0.0,
+    "false ST per empty trap": 0.327,
+    "MAE OI": 0.674,
+    "F1 OI": 0.8,
+    "bias OI": -0.213,
+    "false OI per empty trap": 0.286
+   },
+   "YOLO26l": {
+    "MAE macro": 0.637,
+    "MAE ST": 0.7,
+    "F1 ST": 0.762,
+    "bias ST": 0.422,
+    "false ST per empty trap": 1.082,
+    "MAE OI": 0.574,
+    "F1 OI": 0.812,
+    "bias OI": -0.391,
+    "false OI per empty trap": 0.163
+   },
+   "distilled": {
+    "MAE macro": 0.561,
+    "MAE ST": 0.578,
+    "F1 ST": 0.794,
+    "bias ST": 0.274,
+    "false ST per empty trap": 0.714,
+    "MAE OI": 0.543,
+    "F1 OI": 0.828,
+    "bias OI": -0.222,
+    "false OI per empty trap": 0.245
+   }
+  },
+  "relative change of the macro count error against v2": {
+   "2024 recipe": [
+    1.161,
+    0.537,
+    1.739
+   ],
+   "YOLO26l": [
+    0.123,
+    -0.156,
+    0.439
+   ],
+   "distilled": [
+    -0.011,
+    -0.162,
+    0.168
+   ]
+  }
+ }
+}

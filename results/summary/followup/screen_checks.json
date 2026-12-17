@@ -1,0 +1,270 @@
+{
+ "dense traps": [
+  {
+   "image": "20240318_103558_0015.jpg",
+   "true OI": 128,
+   "OI error v2": [
+    16.0,
+    16.0,
+    21.0
+   ],
+   "OI error turns": [
+    0.0,
+    1.0,
+    9.0
+   ],
+   "OI error turns_turin": [
+    12.0,
+    9.0,
+    17.0
+   ]
+  },
+  {
+   "image": "20240318_103558_0017.jpg",
+   "true OI": 132,
+   "OI error v2": [
+    24.0,
+    26.0,
+    22.0
+   ],
+   "OI error turns": [
+    15.0,
+    10.0,
+    8.0
+   ],
+   "OI error turns_turin": [
+    13.0,
+    10.0,
+    7.0
+   ]
+  },
+  {
+   "image": "20240318_103558_0082.jpg",
+   "true OI": 91,
+   "OI error v2": [
+    33.0,
+    36.0,
+    42.0
+   ],
+   "OI error turns": [
+    29.0,
+    19.0,
+    22.0
+   ],
+   "OI error turns_turin": [
+    14.0,
+    17.0,
+    17.0
+   ]
+  },
+  {
+   "image": "20240318_103558_0083.jpg",
+   "true OI": 73,
+   "OI error v2": [
+    8.0,
+    10.0,
+    8.0
+   ],
+   "OI error turns": [
+    8.0,
+    4.0,
+    0.0
+   ],
+   "OI error turns_turin": [
+    2.0,
+    2.0,
+    1.0
+   ]
+  }
+ ],
+ "all scans": {
+  "scans": 230,
+  "insects ST, OI": [
+   340,
+   493
+  ],
+  "macro": {
+   "count error": {
+    "v2": 0.551,
+    "turns": 0.401,
+    "turns_turin": 0.404
+   },
+   "relative change": {
+    "turns vs v2": [
+     -0.272,
+     -0.394,
+     -0.119
+    ],
+    "turns_turin vs v2": [
+     -0.267,
+     -0.411,
+     -0.065
+    ],
+    "turns_turin vs turns": [
+     0.007,
+     -0.189,
+     0.25
+    ]
+   }
+  },
+  "ST": {
+   "count error": {
+    "v2": 0.452,
+    "turns": 0.441,
+    "turns_turin": 0.496
+   },
+   "relative change": {
+    "turns vs v2": [
+     -0.026,
+     -0.16,
+     0.133
+    ],
+    "turns_turin vs v2": [
+     0.096,
+     -0.16,
+     0.345
+    ],
+    "turns_turin vs turns": [
+     0.125,
+     -0.136,
+     0.364
+    ]
+   }
+  },
+  "OI": {
+   "count error": {
+    "v2": 0.649,
+    "turns": 0.361,
+    "turns_turin": 0.312
+   },
+   "relative change": {
+    "turns vs v2": [
+     -0.444,
+     -0.602,
+     -0.273
+    ],
+    "turns_turin vs v2": [
+     -0.52,
+     -0.616,
+     -0.391
+    ],
+    "turns_turin vs turns": [
+     -0.137,
+     -0.381,
+     0.335
+    ]
+   }
+  }
+ },
+ "without the traps with more than 20 OI": {
+  "scans": 226,
+  "insects ST, OI": [
+   340,
+   69
+  ],
+  "macro": {
+   "count error": {
+    "v2": 0.367,
+    "turns": 0.315,
+    "turns_turin": 0.321
+   },
+   "relative change": {
+    "turns vs v2": [
+     -0.143,
+     -0.267,
+     0.014
+    ],
+    "turns_turin vs v2": [
+     -0.127,
+     -0.304,
+     0.065
+    ],
+    "turns_turin vs turns": [
+     0.019,
+     -0.188,
+     0.231
+    ]
+   }
+  },
+  "ST": {
+   "count error": {
+    "v2": 0.46,
+    "turns": 0.447,
+    "turns_turin": 0.503
+   },
+   "relative change": {
+    "turns vs v2": [
+     -0.029,
+     -0.167,
+     0.135
+    ],
+    "turns_turin vs v2": [
+     0.093,
+     -0.157,
+     0.335
+    ],
+    "turns_turin vs turns": [
+     0.125,
+     -0.136,
+     0.362
+    ]
+   }
+  },
+  "OI": {
+   "count error": {
+    "v2": 0.274,
+    "turns": 0.183,
+    "turns_turin": 0.139
+   },
+   "relative change": {
+    "turns vs v2": [
+     -0.333,
+     -0.561,
+     -0.012
+    ],
+    "turns_turin vs v2": [
+     -0.495,
+     -0.642,
+     -0.296
+    ],
+    "turns_turin vs turns": [
+     -0.242,
+     -0.48,
+     0.146
+    ]
+   }
+  }
+ },
+ "dense traps only": {
+  "scans": 4,
+  "insects ST, OI": [
+   0,
+   424
+  ],
+  "macro": {
+   "count error": {
+    "v2": 10.917,
+    "turns": 5.25,
+    "turns_turin": 5.083
+   }
+  },
+  "ST": {
+   "count error": {
+    "v2": 0.0,
+    "turns": 0.083,
+    "turns_turin": 0.083
+   }
+  },
+  "OI": {
+   "count error": {
+    "v2": 21.833,
+    "turns": 10.417,
+    "turns_turin": 10.083
+   }
+  }
+ },
+ "share of the macro gain over v2 that comes from the dense traps": {
+  "turns": 0.66,
+  "turns_turin": 0.69
+ }
+}
