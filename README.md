@@ -111,9 +111,9 @@ uv run pytest -q    # tests/test_distill.py needs the train extra
 
 The code was written primarily by Claude (Anthropic), which also drafted the manuscript in `paper/`; Codex (OpenAI) reviewed the manuscript and the release. The project was directed by Paolo Sonego ([ORCID 0000-0002-8576-0169](https://orcid.org/0000-0002-8576-0169), Fondazione Edmund Mach). A paper describing the methods and evaluation is in preparation. Until it appears, please cite the software:
 
-Sonego, P. pestpatrol-v2: tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps (version 2.0.0, 2026). Zenodo. doi:[10.5281/zenodo.25201167](https://doi.org/10.5281/zenodo.25201167).
+Sonego, P. pestpatrol-v2: tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps (version 2.1.0, 2026). Zenodo. doi:[10.5281/zenodo.25494268](https://doi.org/10.5281/zenodo.25494268).
 
-The software and weights are archived on Zenodo: doi:[10.5281/zenodo.25201166](https://doi.org/10.5281/zenodo.25201166) (all versions); version 2.0.0 is doi:[10.5281/zenodo.25201167](https://doi.org/10.5281/zenodo.25201167).
+The software and weights are archived on Zenodo: doi:[10.5281/zenodo.25201166](https://doi.org/10.5281/zenodo.25201166) (all versions); version 2.1.0 is doi:[10.5281/zenodo.25494268](https://doi.org/10.5281/zenodo.25494268), version 2.0.0 is doi:[10.5281/zenodo.25201167](https://doi.org/10.5281/zenodo.25201167).
 
 Funded by Fondazione VRT (12th call, 2024), project PEST PATROL.
 
