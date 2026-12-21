@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software or the model, please cite it as below, together with the dataset paper (Checola et al. 2024)."
 title: "pestpatrol-v2: tiled YOLO26 detection of Flavescence dorée vectors on yellow sticky traps"
 type: software
-version: 2.0.0
-date-released: "2026-12-14"
-doi: 10.5281/zenodo.25201167
+version: 2.1.0
+date-released: "2026-12-21"
+doi: 10.5281/zenodo.25201166
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25201166
@@ -12,7 +12,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25201167
     description: "Version 2.0.0 on Zenodo"
-abstract: "PEST PATROL v2 detects and counts Scaphoideus titanus and Orientus ishidae, the leafhopper vectors of Flavescence dorée, on yellow sticky trap images. It is a YOLO26s detector applied to overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024). The release contains the weights (PyTorch and ONNX), a standalone ONNX inference module, the stored evaluation results, the manuscript sources and a one-page browser app."
+abstract: "PEST PATROL v2 detects and counts Scaphoideus titanus and Orientus ishidae, the leafhopper vectors of Flavescence dorée, on yellow sticky trap images. It is a YOLO26s detector applied to overlapping 1024 px tiles of images resized to a 3072 px long side, trained on the public dataset of Checola et al. (2024). The release contains the weights (PyTorch and ONNX), a standalone ONNX inference module, the stored evaluation results (from version 2.1.0 also the follow-up analyses and the external test on the images of Dho et al. 2026), the manuscript sources and a one-page browser app."
 license: AGPL-3.0-only
 repository-code: "https://github.com/sonegop/pestpatrol-v2"
 authors:
